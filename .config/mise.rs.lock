@@ -55,9 +55,9 @@ backend = "cargo:cargo-msrv"
 specifiers = ["0.20.0-beta.7"]
 
 [[tools.rust]]
-version = "nightly-2026-11-20"
+version = "nightly-2026-11-26"
 backend = "core:rust"
-specifiers = ["nightly-2026-11-20"]
+specifiers = ["nightly-2026-11-26"]
 
 [tools.rust.options]
 components = "clippy,rustfmt"
