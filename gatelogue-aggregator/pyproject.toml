@@ -30,7 +30,7 @@ classifiers = [
 dependencies = [
   "gatelogue-types",
   "click==8.5.1",
-  "msgspec==0.22.0",
+  "msgspec==0.23.0",
   "pandas==3.1.1",
   "rich==15.0.0",
   "wreq==0.13.0",
