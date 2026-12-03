@@ -80,9 +80,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f
 
 [[packages]]
 name = "pandas"
-version = "3.1.1"
-sdist = { url = "https://files.pythonhosted.org/packages/17/ca/24c6bc92aca3d366146358e47f1d374c0e1a50763ef226fc71eff20a63fb/pandas-3.1.1.tar.gz", upload-time = 2026-11-04T15:08:01Z, size = 5936163, hashes = { sha256 = "05fed3e3b7c99b226f160e29d7d6cb7ef39638c758cbfe42b3f24ba34f04b859" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/23/c3/dcf098d687f1f31c97b9c3869809fa2cdb6598039299167f6dfe0cf0c3a5/pandas-3.1.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-11-04T15:06:43Z, size = 12029794, hashes = { sha256 = "326459d8a9be11b5f48c7fc1d63e38ba7cfeaebe5d41bd19e4c5f4f11dc9ac91" } }]
+version = "3.1.2"
+sdist = { url = "https://files.pythonhosted.org/packages/8e/1c/c72c50f6da0283a55096f004c67ecf8f4523eae4dc97fe2b124332ba58f6/pandas-3.1.2.tar.gz", upload-time = 2026-11-30T17:15:19Z, size = 5939817, hashes = { sha256 = "66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/43/a2/2b19983a63aa647966b50dcd16a963ab1721a53f79f40f3324130b8bfeaa/pandas-3.1.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-11-30T17:13:53Z, size = 12043034, hashes = { sha256 = "e197a15ffe7a712afedbbf28cd3d4149bbf1f08a2bfad48c86141fcf22ec5d01" } }]
 
 [[packages]]
 name = "pluggy"
