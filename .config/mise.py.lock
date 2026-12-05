@@ -6,7 +6,7 @@ lockfile_version = 4
 version = "1.18.2"
 backend = "pipx:hatch"
 specifiers = ["1.18.2"]
-uv = { path = "mise/locks/mise.py/pipx-hatch/1.18.2~254f8742", digest = "sha256:7830fd9990e82a4cc2d07285acf7d27e7aab0e27648ab2cb26106c25d1a4357a" }
+uv = { path = "mise/locks/mise.py/pipx-hatch/1.18.2~254f8742", digest = "sha256:b21b3eb5bc13518c54ba4e701c592bcf397d4b254bbfb79d6a4e2d1f9e59005e" }
 
 [tools."pipx:hatch".options]
 python = "3.15.2"
