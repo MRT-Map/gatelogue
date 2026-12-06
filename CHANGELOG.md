@@ -6,6 +6,11 @@
 - convert SQL queries into views
 
 <!-- new -->
+## v3.1.6+13 (20261206)
+
+- upgrade dependencies
+- revamp ci
+
 ## v3.1.5+13 (20261022)
 
 - upgrade dependencies
