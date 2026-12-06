@@ -9,7 +9,6 @@ pub type ID = u32;
 macro_rules! _get_column {
     ($table_name:literal, $column_name:ident, $ColTy:ty) => {
         pub fn $column_name(self, gd: &$crate::GD) -> $crate::error::Result<$ColTy> {
-            #[expect(clippy::allow_attributes)]
             #[allow(unused_imports)]
             use $crate::node::Node;
             gd.0.query_one(
@@ -34,7 +33,6 @@ macro_rules! _get_column {
     };
     ($table_name:literal, $fn_name:ident, $column_name:literal, $ColTy:ty) => {
         pub fn $fn_name(self, gd: &$crate::GD) -> $crate::error::Result<$ColTy> {
-            #[expect(clippy::allow_attributes)]
             #[allow(unused_imports)]
             use $crate::node::Node;
             gd.0.query_one(
@@ -63,7 +61,6 @@ macro_rules! _get_column {
 macro_rules! _get_set {
     ($table_name:literal, $fn_name:ident, $column_name:literal, $ColTy:ty) => {
         pub fn $fn_name(self, gd: &$crate::GD) -> $crate::error::Result<Vec<$ColTy>> {
-            #[expect(clippy::allow_attributes)]
             #[allow(unused_imports)]
             use $crate::node::Node;
             match gd
