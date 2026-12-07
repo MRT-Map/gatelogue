@@ -1,4 +1,4 @@
 [tools]
-rust = { version = "nightly-2026-11-26", components = "rustfmt,clippy" }
+rust = { version = "nightly-2026-12-04", components = "rustfmt,clippy" }
 cargo-binstall = "1.29.0"
 "cargo:cargo-msrv" = { version = "0.20.0-beta.7", depends = "cargo-binstall" }
