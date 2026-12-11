@@ -20,13 +20,10 @@ class WZR(RailSource):
         for table in self.html.find_all("table"):
             if "Code" not in table.th.string:  # pyrefly: ignore [missing-attribute]
                 continue
-            span = (
-                table.previous_sibling.previous_sibling.find(  # pyrefly: ignore [missing-attribute]
-                    "span", class_="mw-headline"
-                )
-                or table.previous_sibling.previous_sibling.previous_sibling.previous_sibling.find(  # pyrefly: ignore [missing-attribute]
-                    "span", class_="mw-headline"
-                )
+            span = table.previous_sibling.previous_sibling.find(  # pyrefly: ignore [missing-attribute]
+                "span", class_="mw-headline"
+            ) or table.previous_sibling.previous_sibling.previous_sibling.previous_sibling.find(  # pyrefly: ignore [missing-attribute]
+                "span", class_="mw-headline"
             )
             if (result := re.search(r"Line (?P<code>.*?) - (?P<name>.*)|(?P<name2>[^(]*)", span.string)) is None:
                 continue
