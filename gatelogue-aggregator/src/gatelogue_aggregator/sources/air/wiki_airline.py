@@ -18,7 +18,7 @@ class _NameDescriptor:
 
 
 class RegexWikiAirline(AirSource):
-    name = _NameDescriptor()  # pyrefly: ignore [bad-assignment]
+    name = _NameDescriptor()  # pyrefly: ignore [bad-override]
     text: str
     airline_name: ClassVar[str]
     page_name: ClassVar[str]

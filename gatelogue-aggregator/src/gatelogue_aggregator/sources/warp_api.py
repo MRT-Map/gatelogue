@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from math import ceil
@@ -23,7 +23,7 @@ class Warp(msgspec.Struct):
     z: float
     pitch: float
     yaw: float
-    creation_date: datetime.datetime = msgspec.field(name="creationDate")
+    creation_date: dt.datetime = msgspec.field(name="creationDate")
     type: int
     visits: int
     welcome_message: str = msgspec.field(name="welcomeMessage")
