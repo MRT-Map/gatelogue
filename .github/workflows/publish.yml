@@ -132,7 +132,7 @@ jobs:
       - run: pnpm publish --no-git-checks --dry-run && pnpm dlx "jsr@$JSR_VERSION" publish --dry-run --allow-dirty
         env:
           # renovate: datasource=npm depName=jsr
-          JSR_VERSION: 0.14.3
+          JSR_VERSION: 0.16.1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist-ts
@@ -315,4 +315,4 @@ jobs:
       - run: pnpm dlx "jsr@$JSR_VERSION" publish --allow-dirty
         env:
           # renovate: datasource=npm depName=jsr
-          JSR_VERSION: 0.14.3
+          JSR_VERSION: 0.16.1
