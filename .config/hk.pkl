@@ -1,9 +1,9 @@
-amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
-import "package://github.com/iiiii7d/hk/releases/download/v2026.12.3+2.15.0/hk@2026.12.3+2.15.0#/Cargo.pkl"
-import "package://github.com/iiiii7d/hk/releases/download/v2026.12.3+2.15.0/hk@2026.12.3+2.15.0#/Pnpm.pkl"
-import "package://github.com/iiiii7d/hk/releases/download/v2026.12.3+2.15.0/hk@2026.12.3+2.15.0#/Hatch.pkl"
-import "package://github.com/iiiii7d/hk/releases/download/v2026.12.3+2.15.0/hk@2026.12.3+2.15.0#/Misc.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Builtins.pkl"
+import "package://github.com/iiiii7d/hk/releases/download/v2026.12.11-post.0+2.16.0/hk@2026.12.11-post.0+2.16.0#/Cargo.pkl"
+import "package://github.com/iiiii7d/hk/releases/download/v2026.12.11-post.0+2.16.0/hk@2026.12.11-post.0+2.16.0#/Pnpm.pkl"
+import "package://github.com/iiiii7d/hk/releases/download/v2026.12.11-post.0+2.16.0/hk@2026.12.11-post.0+2.16.0#/Hatch.pkl"
+import "package://github.com/iiiii7d/hk/releases/download/v2026.12.11-post.0+2.16.0/hk@2026.12.11-post.0+2.16.0#/Misc.pkl"
 
 local init = new Group {
     steps {
@@ -45,7 +45,7 @@ local linters = new Mapping<String, Step> {
     ["shellcheck"] = Misc.shellcheck
 }
 local type_checkers = new Mapping<String, Step> {
-    ["pyrefly"] = Hatch.check_types
+    ...Hatch.check_types.steps
     ["tsc"] = (Pnpm.type_check) {
         depends = List("init_client")
     }
