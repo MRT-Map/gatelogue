@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 import warnings
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal, LiteralString, cast
+from typing import TYPE_CHECKING, Literal, LiteralString
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
@@ -103,7 +103,7 @@ class _Column[T]:
         ).fetchone()[0]
 
     def __set__(self, instance: Node, value: T | tuple[set[int], T]):
-        srcs, value = cast("tuple[set[int], T]", value if isinstance(value, tuple) else (instance.sources, value))
+        srcs, value = value if isinstance(value, tuple) else (instance.sources, value)
         if self.formatter is not None:
             value = self.formatter(value)  # pyrefly: ignore[bad-assignment]
         cur = instance.conn.cursor()
@@ -143,8 +143,8 @@ class _Column[T]:
         other_v = self.__get__(instance2, type(instance2))
         if not self.sourced:
             if self_v != other_v:
-                self_sources = cast("set[int]", instance1.sources)
-                other_sources = cast("set[int]", instance2.sources)
+                self_sources = instance1.sources
+                other_sources = instance2.sources
                 if min(self_sources) < min(other_sources):
                     if self_sources != other_sources:
                         _warn_clash(
@@ -226,10 +226,8 @@ class _CoordinatesColumn:
         return None if x is None or y is None else (x, y)
 
     def __set__(self, instance: Node, value: tuple[int, int] | None | tuple[set[int], tuple[int, int] | None]):
-        srcs, value = cast(
-            "tuple[set[int], tuple[int, int] | None]",
-            value if value is not None and isinstance(value[0], set) else (instance.sources, value),
-        )
+        srcs, value = value if value is not None and isinstance(value[0], set) else (instance.sources, value)
+
         x, y = (None, None) if value is None else value
         cur = instance.conn.cursor()
         old_value = self.__get__(instance, type(instance))

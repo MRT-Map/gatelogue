@@ -55,7 +55,7 @@ Usage of these methods are discouraged. These are not used in normal use 99% of 
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import sqlite3
 from typing import (
     TYPE_CHECKING,
@@ -241,7 +241,7 @@ class GD:
             "INSERT INTO Metadata (version, timestamp, has_sources) VALUES (:version, :timestamp, :has_sources)",
             dict(
                 version=__data_version__,
-                timestamp=datetime.datetime.now(tz=datetime.UTC).isoformat(),
+                timestamp=dt.datetime.now(tz=dt.UTC).isoformat(),
                 has_sources=has_sources,
             ),
         )
