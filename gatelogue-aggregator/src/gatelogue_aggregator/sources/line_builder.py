@@ -71,12 +71,8 @@ class LineBuilder[L: (gt.BusLine, gt.RailLine, gt.SeaLine), S: (gt.BusStop, gt.R
     ):
         # pyrefly: ignore [redefinition]
         station: S = next(a for a in self.station_list if a.name == station) if isinstance(station, str) else station
-        forward_direction = self._resolve_direction(
-            forward_direction, "TO_NEXT_STATION", next_station=station
-        )  # pyrefly: ignore[bad-argument-type]
-        backward_direction = self._resolve_direction(
-            backward_direction, "TO_FIRST_STATION", next_station=station
-        )  # pyrefly: ignore[bad-argument-type]
+        forward_direction = self._resolve_direction(forward_direction, "TO_NEXT_STATION", next_station=station)  # pyrefly: ignore[bad-argument-type]
+        backward_direction = self._resolve_direction(backward_direction, "TO_FIRST_STATION", next_station=station)  # pyrefly: ignore[bad-argument-type]
         forward_code = self._resolve_platform_code(forward_code, "forwards")
         backward_code = self._resolve_platform_code(backward_code, "backwards")
         station_attr = "station" if issubclass(self.Pt, gt.RailPlatform) else "stop"
