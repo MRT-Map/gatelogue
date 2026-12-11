@@ -45,7 +45,7 @@ local linters = new Mapping<String, Step> {
     ["shellcheck"] = Misc.shellcheck
 }
 local type_checkers = new Mapping<String, Step> {
-    ["pyrefly"] = Hatch.check_types
+    ...Hatch.check_types
     ["tsc"] = (Pnpm.type_check) {
         depends = List("init_client")
     }
