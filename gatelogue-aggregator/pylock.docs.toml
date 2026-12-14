@@ -270,6 +270,6 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/2a/ae/8f46ad728d38002
 
 [[packages]]
 name = "wreq"
-version = "0.13.0"
-sdist = { url = "https://files.pythonhosted.org/packages/3a/73/fe81a342b6206b16863ee0093056f9c40951884db9df0994f1ed85230387/wreq-0.13.0.tar.gz", upload-time = 2026-10-05T11:05:48Z, size = 3121386, hashes = { sha256 = "72b5fb2b76f256230b7f808e688a90b08eb7dc8c389335d806c76ea1a3ac2cf7" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/8b/15/f65efb9bb82f8b8e3a9d9ed5eafbd4750a14b035f754a3762fc744735fbd/wreq-0.13.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", upload-time = 2026-10-05T11:05:08Z, size = 4624155, hashes = { sha256 = "8f03ca8279994ef2a1884e111e1fe5ad9555da34b4da238bc6fad551b51835e4" } }]
+version = "0.13.1"
+sdist = { url = "https://files.pythonhosted.org/packages/fb/79/20b3b8d6443a1475fff93d2158acf5edb485ddb7b0fef73b31f9f48f6188/wreq-0.13.1.tar.gz", upload-time = 2026-12-11T03:30:46Z, size = 5449275, hashes = { sha256 = "c796d352002b4c453e2427bb0b8eb962aafa6036f3fcdf639453e26b9fb8ac1d" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/e7/83/9b8014489031fafeb856ee816d0cdd69bb927643b02ba754f231b26c4d9d/wreq-0.13.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-12-11T03:29:50Z, size = 4660025, hashes = { sha256 = "c7459f6c016db516516edbe6308b6444783e6250bf16751ff6bbbf4a904c1021" } }]
