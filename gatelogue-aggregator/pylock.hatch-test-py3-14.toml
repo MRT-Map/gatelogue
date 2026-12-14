@@ -37,9 +37,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ab/84/02fc1827e8cdded
 
 [[packages]]
 name = "gatelogue-types"
-version = "3.1.5"
-sdist = { url = "https://files.pythonhosted.org/packages/fc/49/022124e3865348df940bb26e6e5901c48a6f3789dcb161628339d7227094/gatelogue_types-3.1.5.tar.gz", upload-time = 2026-10-21T18:31:12Z, size = 84407, hashes = { sha256 = "a86b559d979ea0f19fa5190c036bfcfcd8a5a1b380531d5643cd086c7d2ca247" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/e9/5e/8668d42494da66ea1b808b771ae5290b6a6a1d4d8afee72d28303c2ba44f/gatelogue_types-3.1.5-py3-none-any.whl", upload-time = 2026-10-21T18:31:10Z, size = 40721, hashes = { sha256 = "11e5b2cb6d62d8df609125e2a25d8401faaf2310994dbb22ee521013217d4aa9" } }]
+version = "3.1.6"
+sdist = { url = "https://files.pythonhosted.org/packages/22/0d/8943a42528c58db98288b67c0fb62fee525147bbb17f37b1043d10a368d4/gatelogue_types-3.1.6.tar.gz", upload-time = 2026-12-06T09:27:41Z, size = 83892, hashes = { sha256 = "b0885c3d2b18ccaa9443aa87924946aa238533370c51b81f3f1f167d52824db5" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/b6/ec/a8cdfb70b85aaa1f6e60c74c1b1ddc27a8986405c3970e6e3a9b9f354f11/gatelogue_types-3.1.6-py3-none-any.whl", upload-time = 2026-12-06T09:27:40Z, size = 40724, hashes = { sha256 = "aa714f5c0015276fd11bd0593744913b6bdcdb8921bba637eb432a9b86ed5cdb" } }]
 
 [[packages]]
 name = "iniconfig"
@@ -128,9 +128,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/dc/e7/e75bd157331aecc
 
 [[packages]]
 name = "pytest-xdist"
-version = "3.8.0"
-sdist = { url = "https://files.pythonhosted.org/packages/78/b4/439b179d1ff526791eb921115fca8e44e596a13efeda518b9d845a619450/pytest_xdist-3.8.0.tar.gz", upload-time = 2025-07-01T13:30:59Z, size = 88069, hashes = { sha256 = "7e578125ec9bc6050861aa93f2d59f1d8d085595d6551c2c90b6f4fad8d3a9f1" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/ca/31/d4e37e9e550c2b92a9cbc2e4d0b7420a27224968580b5a447f420847c975/pytest_xdist-3.8.0-py3-none-any.whl", upload-time = 2025-07-01T13:30:56Z, size = 46396, hashes = { sha256 = "202ca578cfeb7370784a8c33d6d05bc6e13b4f25b5053c30a152269fd10f0b88" } }]
+version = "3.9.0"
+sdist = { url = "https://files.pythonhosted.org/packages/c4/b3/4ffa3bf16345aa32a161d0cc68de837fb9a01824e37d855d6bedbe5ee57c/pytest_xdist-3.9.0.tar.gz", upload-time = 2026-12-11T10:54:03Z, size = 95780, hashes = { sha256 = "be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/65/9e/9993bf7c539a34201a31328348358bab41816f938a448eb59f25b31a2f73/pytest_xdist-3.9.0-py3-none-any.whl", upload-time = 2026-12-11T10:54:02Z, size = 48406, hashes = { sha256 = "e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186" } }]
 
 [[packages]]
 name = "python-dateutil"
@@ -146,9 +146,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ef/1b/54ce11b40c8fa18
 
 [[packages]]
 name = "regex"
-version = "2026.12.2"
-sdist = { url = "https://files.pythonhosted.org/packages/a3/50/bb8d8b1a075eaa627f45adea2e24d3b353fb1f0905914617daa742e68b15/regex-2026.12.2.tar.gz", upload-time = 2026-12-02T21:25:51Z, size = 425405, hashes = { sha256 = "1d7cb427e5d86beb77bfa298a648f6079a31b261baec467b15b134b33c31fed1" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/24/9d/1e0d071da6f0cfce2bd21e0f53c73766967c0a34e16da3aef5c84560b748/regex-2026.12.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-02T21:24:30Z, size = 821102, hashes = { sha256 = "2598eb7d574f826ce5e502d251593604fc8d762364550a287fc6057d16c807b0" } }]
+version = "2026.12.10"
+sdist = { url = "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz", upload-time = 2026-12-10T19:45:10Z, size = 428808, hashes = { sha256 = "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/23/e2/6d589664696c0a2535476c9a7555bf2e91109d912ad6ff5c16366f739f3f/regex-2026.12.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-10T19:43:59Z, size = 823917, hashes = { sha256 = "a8343c877f150cca57609fd3801fbeee0760d9b879512581794cfa13bdffd181" } }]
 
 [[packages]]
 name = "rich"
