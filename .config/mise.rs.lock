@@ -3,9 +3,9 @@
 lockfile_version = 4
 
 [[tools.rust]]
-version = "nightly-2026-12-04"
+version = "nightly-2026-12-11"
 backend = "core:rust"
-specifiers = ["nightly-2026-12-04"]
+specifiers = ["nightly-2026-12-11"]
 
 [tools.rust.options]
 components = "clippy,rustfmt"
