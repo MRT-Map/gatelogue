@@ -140,9 +140,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433
 
 [[packages]]
 name = "pyyaml"
-version = "6.0.4"
-sdist = { url = "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz", upload-time = 2026-11-20T23:37:05Z, size = 136336, hashes = { sha256 = "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/70/f2/f280d52f22f6d9853517d02495c02fbf4c80214fae8ca498efa8605013da/pyyaml-6.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-11-20T23:35:16Z, size = 838459, hashes = { sha256 = "50588147ab2c6a59b5f990a4905db80899a6c2bd197e046a6201f1e67587e794" } }]
+version = "6.0.5"
+sdist = { url = "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz", upload-time = 2026-12-15T00:32:42Z, size = 139350, hashes = { sha256 = "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/6d/02/123fb71a562339d0d384f474ebd0020cf4abb4520716ba5e68b52aa69a43/pyyaml-6.0.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-15T00:31:55Z, size = 839453, hashes = { sha256 = "7ff4001d34d9ff63ad938638843db68848258d6c7f5d3590b2fd95ace847002e" } }]
 
 [[packages]]
 name = "regex"
