@@ -28,7 +28,6 @@ classifiers = [
   "Private :: Do Not Upload",
 ]
 dependencies = [
-  "gatelogue-types",
   "click==8.5.1",
   "msgspec==0.23.0",
   "pandas==3.1.2",
@@ -59,12 +58,8 @@ path = "src/gatelogue_ingest/__about__.py"
 allow-direct-references = true
 
 [tool.hatch.envs.default]
-workspace.members = [
-  { path = "../gatelogue-types-py", features = ["dev"] }
-]
-workspace.parallel = true
 post-install-commands = [
-  "hatch run uv pip install -e . && hatch run uv pip install -e ../gatelogue-types-py",
+  "hatch run uv pip install -e .",
 ]
 
 [tool.hatch.envs.docs]

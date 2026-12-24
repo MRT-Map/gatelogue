@@ -49,12 +49,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/7b/23/ea3a45c92502f5ce0
 wheels = [{ url = "https://files.pythonhosted.org/packages/47/c2/147f3302953496a8cd6e4ae53f51b8d1633e684f3bf2f298507a7e9cf5eb/docutils-0.23.2-py3-none-any.whl", upload-time = 2026-12-17T21:28:13Z, size = 635073, hashes = { sha256 = "6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57" } }]
 
 [[packages]]
-name = "gatelogue-types"
-version = "3.1.6"
-sdist = { url = "https://files.pythonhosted.org/packages/22/0d/8943a42528c58db98288b67c0fb62fee525147bbb17f37b1043d10a368d4/gatelogue_types-3.1.6.tar.gz", upload-time = 2026-12-06T09:27:41Z, size = 83892, hashes = { sha256 = "b0885c3d2b18ccaa9443aa87924946aa238533370c51b81f3f1f167d52824db5" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b6/ec/a8cdfb70b85aaa1f6e60c74c1b1ddc27a8986405c3970e6e3a9b9f354f11/gatelogue_types-3.1.6-py3-none-any.whl", upload-time = 2026-12-06T09:27:40Z, size = 40724, hashes = { sha256 = "aa714f5c0015276fd11bd0593744913b6bdcdb8921bba637eb432a9b86ed5cdb" } }]
-
-[[packages]]
 name = "idna"
 version = "3.22"
 sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", upload-time = 2026-12-10T23:00:32Z, size = 227462, hashes = { sha256 = "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed" } }

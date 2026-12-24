@@ -9,7 +9,6 @@ on:
     paths:
       [
         "gatelogue-ingest/**",
-        "gatelogue-types-py/**",
         ".config/**",
         ".github/workflows/pylock.yml",
       ]
@@ -36,14 +35,10 @@ jobs:
           envs: "py"
 
       - if: github.event_name == 'push'
-        run: |
-          cd gatelogue-ingest && hatch env lock && cd ..
-          cd gatelogue-types-py && hatch env lock && cd ..
+        run: cd gatelogue-ingest && hatch env lock.
 
       - if: github.event_name != 'push'
-        run: |
-          cd gatelogue-ingest && hatch env lock --upgrade && cd ..
-          cd gatelogue-types-py && hatch env lock --upgrade && cd ..
+        run: cd gatelogue-ingest && hatch env lock --upgrade
 
       - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         if: github.event_name != 'push'

@@ -10,10 +10,6 @@
       "extends": ["github>mrt-map/renovate-config:app"]
     },
     {
-      "matchFileNames": ["gatelogue-types-*/**"],
-      "extends": ["github>mrt-map/renovate-config:library"]
-    },
-    {
       "matchFileNames": ["gatelogue-ingest/**"],
       "matchDepTypes": ["tool.hatch.envs.types", "requires-python"],
       "extends": [":preserveSemverRanges"]

@@ -188,9 +188,6 @@ importers:
       '@sqlite.org/sqlite-wasm':
         specifier: 3.53.0-build1
         version: 3.53.0-build1
-      gatelogue-types:
-        specifier: workspace:../gatelogue-types-ts
-        version: link:../gatelogue-types-ts
       vue:
         specifier: 3.5.48
         version: 3.5.48(typescript@6.0.3)

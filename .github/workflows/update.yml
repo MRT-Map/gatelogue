@@ -6,7 +6,6 @@ on:
     paths:
       [
         "gatelogue-ingest/**",
-        "gatelogue-types-py/**",
         ".github/workflows/update.yml",
       ]
   schedule:

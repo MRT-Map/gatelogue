@@ -1,2 +1,0 @@
-[tools]
-rust = { version = "nightly-2026-12-18", components = "rustfmt,clippy" }

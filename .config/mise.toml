@@ -6,13 +6,7 @@ arg "<dv>" help="data version"
 run = [
     'sed "s/__version__ = \".*\"/__version__ = \"${usage_v}\"/" -i gatelogue-ingest/src/gatelogue_ingest/__about__.py',
     'sed "s/__data_version__ = \".*\"/__data_version__ = ${usage_dv}/" -i gatelogue-ingest/src/gatelogue_ingest/__about__.py',
-    'sed "s/__version__ = \".*\"/__version__ = \"${usage_v}\"/" -i gatelogue-types-py/src/gatelogue_types/__about__.py',
-    'sed "s/__data_version__ = \".*\"/__data_version__ = ${usage_dv}/" -i gatelogue-types-py/src/gatelogue_types/__about__.py',
     'sed "s/\"version\": \".*\"/\"version\": \"${usage_v}+${usage_dv}\"/" -i gatelogue-client/package.json',
-    'sed "s/\"version\": \".*\"/\"version\": \"${usage_v}+${usage_dv}\"/" -i gatelogue-types-ts/package.json',
-    'sed "s/\"version\": \".*\"/\"version\": \"${usage_v}+${usage_dv}\"/" -i gatelogue-types-ts/jsr.json',
-    'sed "s/^version = \".*\"\$/version = \"${usage_v}+${usage_dv}\"/" -i gatelogue-types-rs/Cargo.toml',
-    'cd gatelogue-types-rs && cargo update -p gatelogue-types',
     'sed "s/<!-- new -->/<!-- new -->\n## v${usage_v}+${usage_dv} ($(date +%Y%m%d))\n/" -i CHANGELOG.md'
 ]
 

@@ -4,7 +4,7 @@ description: Mise
 inputs:
   envs:
     description: envs
-    default: "lint,node,py,rs"
+    default: "lint,node,py"
   cache:
     description: cache
     default: "true"
@@ -13,9 +13,6 @@ outputs:
   mise-action:
     description: mise-action output
     value: ${{ toJSON(steps.mise-action.outputs) }}
-  cache-rust:
-    description: rust cache output
-    value: ${{ toJSON(steps.cache-rust.outputs) }}
   cache-node:
     description: node cache output
     value: ${{ toJSON(steps.cache-node.outputs) }}
@@ -29,12 +26,6 @@ runs:
         version: v2026.12.11
         cache: ${{ inputs.cache }}
         mise_env: ${{ inputs.envs || '-' }}
-
-    - id: cache-rust
-      if: inputs.cache && contains(inputs.envs, 'rs')
-      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      with:
-        workspaces: "./gatelogue-types-rs -> target"
 
     - id: cache-node
       if: inputs.cache && contains(inputs.envs, 'node')

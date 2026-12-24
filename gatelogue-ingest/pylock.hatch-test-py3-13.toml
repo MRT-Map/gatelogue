@@ -36,12 +36,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/bf/89/780e11f9588d9e712
 wheels = [{ url = "https://files.pythonhosted.org/packages/ab/84/02fc1827e8cdded4aa65baef11296a9bbe595c474f0d6d758af082d849fd/execnet-2.1.2-py3-none-any.whl", upload-time = 2025-11-12T09:56:36Z, size = 40708, hashes = { sha256 = "67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec" } }]
 
 [[packages]]
-name = "gatelogue-types"
-version = "3.1.6"
-sdist = { url = "https://files.pythonhosted.org/packages/22/0d/8943a42528c58db98288b67c0fb62fee525147bbb17f37b1043d10a368d4/gatelogue_types-3.1.6.tar.gz", upload-time = 2026-12-06T09:27:41Z, size = 83892, hashes = { sha256 = "b0885c3d2b18ccaa9443aa87924946aa238533370c51b81f3f1f167d52824db5" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b6/ec/a8cdfb70b85aaa1f6e60c74c1b1ddc27a8986405c3970e6e3a9b9f354f11/gatelogue_types-3.1.6-py3-none-any.whl", upload-time = 2026-12-06T09:27:40Z, size = 40724, hashes = { sha256 = "aa714f5c0015276fd11bd0593744913b6bdcdb8921bba637eb432a9b86ed5cdb" } }]
-
-[[packages]]
 name = "iniconfig"
 version = "2.3.1"
 sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", upload-time = 2026-10-06T22:48:38Z, size = 21209, hashes = { sha256 = "67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960" } }
