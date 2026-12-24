@@ -1,1 +1,0 @@
-SELECT i FROM RailPlatform WHERE station = ?1
