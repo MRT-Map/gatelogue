@@ -6,13 +6,13 @@ CREATE TABLE Metadata
     timestamp TEXT NOT NULL,
     has_sources INTEGER NOT NULL CHECK ( has_sources IN (false, true) ),
     CHECK ( ROWID = 1 )
-) STRICT;
+);
 
 CREATE TABLE Source
 (
     priority INTEGER PRIMARY KEY,
     name     TEXT
-) STRICT;
+);
 
 CREATE TABLE Node
 (
@@ -22,13 +22,13 @@ CREATE TABLE Node
                                         'SeaCompany', 'SeaLine', 'SeaStop', 'SeaDock', 'SeaConnection',
                                         'RailCompany', 'RailLine', 'RailStation', 'RailPlatform', 'RailConnection',
                                         'Town', 'SpawnWarp') )
-) STRICT;
+);
 CREATE TABLE NodeSource
 (
     i      INTEGER NOT NULL REFERENCES Node (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE NodeLocation
 (
@@ -37,7 +37,7 @@ CREATE TABLE NodeLocation
     x     INTEGER,
     y     INTEGER,
     CHECK ( (x IS NULL AND y IS NULL) OR (x IS NOT NULL AND y IS NOT NULL) )
-) STRICT;
+);
 CREATE TABLE NodeLocationSource
 (
     i           INTEGER NOT NULL REFERENCES NodeLocation (i),
@@ -45,7 +45,7 @@ CREATE TABLE NodeLocationSource
     world       INTEGER NOT NULL CHECK ( world IN (false, true) ) DEFAULT false,
     coordinates INTEGER NOT NULL CHECK ( coordinates IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 
 CREATE TABLE AirAirline
@@ -53,40 +53,40 @@ CREATE TABLE AirAirline
     i    INTEGER PRIMARY KEY REFERENCES Node (i),
     name TEXT NOT NULL,
     link TEXT
-) STRICT;
+);
 CREATE TABLE AirAirlineSource
 (
     i      INTEGER NOT NULL REFERENCES AirAirline (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     link   INTEGER NOT NULL CHECK ( link IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE AirAirport
 (
     i    INTEGER PRIMARY KEY REFERENCES NodeLocation (i),
     code TEXT NOT NULL,
     link TEXT
-) STRICT;
+);
 CREATE TABLE AirAirportNames
 (
     i    INTEGER NOT NULL REFERENCES AirAirport (i),
     name TEXT    NOT NULL,
     UNIQUE (i, name)
-) STRICT;
+);
 CREATE TABLE AirAirportModes
 (
     i    INTEGER NOT NULL REFERENCES AirAirport (i),
     mode TEXT    NOT NULL CHECK ( mode IN ('helicopter', 'seaplane', 'warp plane', 'traincarts plane') ),
     UNIQUE (i, mode)
-) STRICT;
+);
 CREATE TABLE AirAirportSource
 (
     i      INTEGER NOT NULL REFERENCES AirAirport (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     link   INTEGER NOT NULL CHECK ( link IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 CREATE TABLE AirAirportNamesSource
 (
     i      INTEGER NOT NULL,
@@ -94,7 +94,7 @@ CREATE TABLE AirAirportNamesSource
     source INTEGER NOT NULL REFERENCES Source (priority),
     FOREIGN KEY (i, name) REFERENCES AirAirportNames (i, name),
     UNIQUE (i, name, source)
-) STRICT;
+);
 CREATE TABLE AirAirportModesSource
 (
     i      INTEGER NOT NULL,
@@ -102,7 +102,7 @@ CREATE TABLE AirAirportModesSource
     source INTEGER NOT NULL REFERENCES Source (priority),
     FOREIGN KEY (i, mode) REFERENCES AirAirportModes (i, mode),
     UNIQUE (i, mode, source)
-) STRICT;
+);
 
 CREATE TABLE AirFlight
 (
@@ -113,7 +113,7 @@ CREATE TABLE AirFlight
     aircraft TEXT REFERENCES Aircraft (name),
     airline  INTEGER NOT NULL REFERENCES AirAirline (i),
     duration INTEGER
-) STRICT;
+);
 CREATE TABLE AirFlightSource
 (
     i      INTEGER NOT NULL REFERENCES AirFlight (i),
@@ -121,7 +121,7 @@ CREATE TABLE AirFlightSource
     aircraft   INTEGER NOT NULL CHECK ( aircraft IN (false, true) ) DEFAULT false,
     duration   INTEGER NOT NULL CHECK ( aircraft IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE AirGate
 (
@@ -131,7 +131,7 @@ CREATE TABLE AirGate
     airline INTEGER REFERENCES AirAirline (i),
     width   INTEGER,
     mode    TEXT CHECK ( mode IS NULL OR mode IN ('helicopter', 'seaplane', 'warp plane', 'traincarts plane') )
-) STRICT;
+);
 CREATE TABLE AirGateSource
 (
     i       INTEGER NOT NULL REFERENCES AirGate (i),
@@ -140,7 +140,7 @@ CREATE TABLE AirGateSource
     mode    INTEGER NOT NULL CHECK ( mode IN (false, true) ) DEFAULT false,
     airline INTEGER NOT NULL CHECK ( airline IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE Aircraft
 (
@@ -150,7 +150,7 @@ CREATE TABLE Aircraft
     height        INTEGER NOT NULL,
     length       INTEGER NOT NULL,
     mode         TEXT NOT NULL CHECK ( mode IN ('helicopter', 'seaplane', 'warp plane', 'traincarts plane') )
-) STRICT;
+);
 
 
 CREATE TABLE BusCompany
@@ -158,14 +158,14 @@ CREATE TABLE BusCompany
     i    INTEGER PRIMARY KEY REFERENCES Node (i),
     name TEXT NOT NULL,
     link TEXT
-) STRICT;
+);
 CREATE TABLE BusCompanySource
 (
     i      INTEGER NOT NULL REFERENCES BusCompany (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     link   INTEGER NOT NULL CHECK ( link IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE BusLine
 (
@@ -176,7 +176,7 @@ CREATE TABLE BusLine
     colour  TEXT,
     mode    TEXT CHECK ( mode IS NULL OR mode IN ('warp', 'traincarts') ),
     local   INTEGER CHECK ( local IS NULL OR local IN (false, true) )
-) STRICT;
+);
 CREATE TABLE BusLineSource
 (
     i      INTEGER NOT NULL REFERENCES BusLine (i),
@@ -186,40 +186,40 @@ CREATE TABLE BusLineSource
     mode   INTEGER NOT NULL CHECK ( mode IN (false, true) ) DEFAULT false,
     local  INTEGER NOT NULL CHECK ( local IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE BusStop
 (
     i       INTEGER PRIMARY KEY REFERENCES NodeLocation (i),
     name    TEXT,
     company INTEGER NOT NULL REFERENCES BusCompany (i)
-) STRICT;
+);
 CREATE TABLE BusStopCodes
 (
     i    INTEGER NOT NULL REFERENCES BusStop (i),
     code TEXT    NOT NULL,
     UNIQUE (i, code)
-) STRICT;
+);
 CREATE TABLE BusStopSource
 (
     i      INTEGER NOT NULL REFERENCES BusStop (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     name   INTEGER NOT NULL CHECK ( name IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE BusBerth
 (
     i    INTEGER PRIMARY KEY REFERENCES Node (i),
     code TEXT,
     stop INTEGER NOT NULL REFERENCES BusStop (i)
-) STRICT;
+);
 CREATE TABLE BusBerthSource
 (
     i      INTEGER NOT NULL REFERENCES BusBerth (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE BusConnection
 (
@@ -229,7 +229,7 @@ CREATE TABLE BusConnection
     "to"      INTEGER NOT NULL REFERENCES BusBerth (i),
     direction TEXT,
     duration INTEGER
-) STRICT;
+);
 CREATE TABLE BusConnectionSource
 (
     i         INTEGER NOT NULL REFERENCES BusConnection (i),
@@ -237,7 +237,7 @@ CREATE TABLE BusConnectionSource
     direction INTEGER NOT NULL CHECK ( direction IN (false, true) ) DEFAULT false,
     duration INTEGER NOT NULL CHECK ( duration IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 
 CREATE TABLE SeaCompany
@@ -245,14 +245,14 @@ CREATE TABLE SeaCompany
     i    INTEGER PRIMARY KEY REFERENCES Node (i),
     name TEXT NOT NULL,
     link TEXT
-) STRICT;
+);
 CREATE TABLE SeaCompanySource
 (
     i      INTEGER NOT NULL REFERENCES SeaCompany (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     link   INTEGER NOT NULL CHECK ( link IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE SeaLine
 (
@@ -263,7 +263,7 @@ CREATE TABLE SeaLine
     colour  TEXT,
     mode    TEXT CHECK ( mode IS NULL OR mode IN ('cruise', 'warp ferry', 'traincarts ferry') ),
     local   INTEGER CHECK ( local IS NULL OR local IN (false, true) )
-) STRICT;
+);
 CREATE TABLE SeaLineSource
 (
     i      INTEGER NOT NULL REFERENCES SeaLine (i),
@@ -273,27 +273,27 @@ CREATE TABLE SeaLineSource
     mode   INTEGER NOT NULL CHECK ( mode IN (false, true) ) DEFAULT false,
     local  INTEGER NOT NULL CHECK ( local IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE SeaStop
 (
     i       INTEGER PRIMARY KEY REFERENCES NodeLocation (i),
     name    TEXT,
     company INTEGER NOT NULL REFERENCES SeaCompany (i)
-) STRICT;
+);
 CREATE TABLE SeaStopCodes
 (
     i    INTEGER NOT NULL REFERENCES SeaStop (i),
     code TEXT    NOT NULL,
     UNIQUE (i, code)
-) STRICT;
+);
 CREATE TABLE SeaStopSource
 (
     i      INTEGER NOT NULL REFERENCES SeaStop (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     name   INTEGER NOT NULL CHECK ( name IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE SeaDock
 (
@@ -301,13 +301,13 @@ CREATE TABLE SeaDock
     code TEXT,
     stop INTEGER NOT NULL REFERENCES SeaStop (i)
 
-) STRICT;
+);
 CREATE TABLE SeaDockSource
 (
     i      INTEGER NOT NULL REFERENCES SeaDock (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE SeaConnection
 (
@@ -317,7 +317,7 @@ CREATE TABLE SeaConnection
     "to"      INTEGER NOT NULL REFERENCES SeaDock (i),
     direction TEXT,
     duration INTEGER
-) STRICT;
+);
 CREATE TABLE SeaConnectionSource
 (
     i         INTEGER NOT NULL REFERENCES SeaConnection (i),
@@ -325,7 +325,7 @@ CREATE TABLE SeaConnectionSource
     direction INTEGER NOT NULL CHECK ( direction IN (false, true) ) DEFAULT false,
     duration INTEGER NOT NULL CHECK ( duration IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 
 CREATE TABLE RailCompany
@@ -333,14 +333,14 @@ CREATE TABLE RailCompany
     i    INTEGER PRIMARY KEY REFERENCES Node (i),
     name TEXT NOT NULL,
     link TEXT
-) STRICT;
+);
 CREATE TABLE RailCompanySource
 (
     i      INTEGER NOT NULL REFERENCES RailCompany (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     link   INTEGER NOT NULL CHECK ( link IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE RailLine
 (
@@ -351,7 +351,7 @@ CREATE TABLE RailLine
     colour  TEXT,
     mode    TEXT CHECK ( mode IS NULL OR mode IN ('warp', 'cart', 'traincarts', 'vehicles') ),
     local   INTEGER CHECK ( local IS NULL OR local IN (false, true) )
-) STRICT;
+);
 CREATE TABLE RailLineSource
 (
     i      INTEGER NOT NULL REFERENCES RailLine (i),
@@ -361,27 +361,27 @@ CREATE TABLE RailLineSource
     mode   INTEGER NOT NULL CHECK ( mode IN (false, true) ) DEFAULT false,
     local  INTEGER NOT NULL CHECK ( local IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE RailStation
 (
     i       INTEGER PRIMARY KEY REFERENCES NodeLocation (i),
     name    TEXT,
     company INTEGER NOT NULL REFERENCES RailCompany (i)
-) STRICT;
+);
 CREATE TABLE RailStationCodes
 (
     i    INTEGER NOT NULL REFERENCES RailStation (i),
     code TEXT    NOT NULL,
     UNIQUE (i, code)
-) STRICT;
+);
 CREATE TABLE RailStationSource
 (
     i      INTEGER NOT NULL REFERENCES RailStation (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     name   INTEGER NOT NULL CHECK ( name IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE RailPlatform
 (
@@ -389,13 +389,13 @@ CREATE TABLE RailPlatform
     code    TEXT,
     station INTEGER NOT NULL REFERENCES RailStation (i)
 
-) STRICT;
+);
 CREATE TABLE RailPlatformSource
 (
     i      INTEGER NOT NULL REFERENCES RailPlatform (i),
     source INTEGER NOT NULL REFERENCES Source (priority),
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 CREATE TABLE RailConnection
 (
@@ -405,7 +405,7 @@ CREATE TABLE RailConnection
     "to"      INTEGER NOT NULL REFERENCES RailPlatform (i),
     direction TEXT,
     duration INTEGER
-) STRICT;
+);
 CREATE TABLE RailConnectionSource
 (
     i         INTEGER NOT NULL REFERENCES RailConnection (i),
@@ -413,7 +413,7 @@ CREATE TABLE RailConnectionSource
     direction INTEGER NOT NULL CHECK ( direction IN (false, true) ) DEFAULT false,
     duration INTEGER NOT NULL CHECK ( duration IN (false, true) ) DEFAULT false,
     PRIMARY KEY (i, source)
-) STRICT;
+);
 
 
 CREATE TABLE SpawnWarp
@@ -421,7 +421,7 @@ CREATE TABLE SpawnWarp
     i        INTEGER PRIMARY KEY REFERENCES NodeLocation (i),
     name     TEXT NOT NULL,
     warpType TEXT NOT NULL CHECK ( warpType in ('premier', 'terminus', 'traincarts', 'portal', 'misc') )
-) STRICT;
+);
 
 CREATE TABLE Town
 (
@@ -431,7 +431,7 @@ CREATE TABLE Town
                                       ('Unranked', 'Councillor', 'Mayor', 'Senator', 'Governor', 'Premier', 'Community') ),
     mayor       TEXT NOT NULL,
     deputyMayor TEXT
-) STRICT;
+);
 
 
 CREATE TABLE Proximity
@@ -442,7 +442,7 @@ CREATE TABLE Proximity
     explicit INTEGER NOT NULL CHECK ( explicit IN (false, true) ),
     PRIMARY KEY (node1, node2),
     CHECK ( node1 < node2 )
-) STRICT;
+);
 CREATE TABLE ProximitySource
 (
     node1  INTEGER NOT NULL REFERENCES NodeLocation (i),
@@ -450,7 +450,7 @@ CREATE TABLE ProximitySource
     source INTEGER NOT NULL REFERENCES Source (priority),
     PRIMARY KEY (node1, node2, source),
     FOREIGN KEY (node1, node2) REFERENCES Proximity (node1, node2)
-) STRICT;
+);
 
 CREATE TABLE SharedFacility
 (
@@ -458,6 +458,6 @@ CREATE TABLE SharedFacility
     node2 INTEGER NOT NULL REFERENCES NodeLocation (i),
     PRIMARY KEY (node1, node2),
     CHECK ( node1 < node2 )
-) STRICT;
+);
 
 COMMIT;
