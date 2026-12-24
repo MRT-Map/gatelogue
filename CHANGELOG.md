@@ -49,13 +49,13 @@
 
 ## v3.1.1+13 (20260331)
 
-- `gatelogue-aggregator`, `gatelogue-types` (py): run ruff and pyrefly
+- `gatelogue-ingest`, `gatelogue-types` (py): run ruff and pyrefly
 - `gatelogue-types` (rs): add `ehttp` getters
 - rework of ci
 
 ## v3.1.0+13 (20260319)
 
-- `gatelogue-aggregator`: change `cloudscraper` to `rnet`
+- `gatelogue-ingest`: change `cloudscraper` to `rnet`
 - `gatelogue-types` (rs, py)
   - rework getters to make them customisable to any HTTP client library **(breaking change)**
   - new shared folder of SQL queries to reduce deduplication of SELECT queries
@@ -73,7 +73,7 @@
 
 ## v3.0.6+12 (20260307)
 
-- `gatelogue-aggregator`: fix `World` detection from Warp API
+- `gatelogue-ingest`: fix `World` detection from Warp API
 - `gatelogue-types`: loosen `sql.js` requirement
 
 ## v3.0.5+12 (20260305)
@@ -104,7 +104,7 @@
 
 ## v3.0.0+12 (20260304)
 
-- `gatelogue-aggregator`
+- `gatelogue-ingest`
   - rework line builder for `BusBerth`, `RailPlatform` and `SeaDock`
   - one-way data, berth/platform/dock code,
   - remove graph (it took too long)
@@ -155,17 +155,17 @@
 ## v2.0.5+10 (20251115)
 
 - `gatelogue-types` (py): redo classing to fix inheritance lints
-- `gatelogue-aggregator`: improved downloader detects incomplete/empty files
+- `gatelogue-ingest`: improved downloader detects incomplete/empty files
 
 ## v2.0.4+10 (20250621)
 
-- `gatelogue-aggregator`: temporary blank `code` field for `AirAirport`s
+- `gatelogue-ingest`: temporary blank `code` field for `AirAirport`s
 - **Data v10**
   - `AirAirport` `name` field changed to `names` so that multiple names can be attached to one code
 
 ## v2.0.3+9 (20250601)
 
-- various refactors inside `gatelogue-aggregator`
+- various refactors inside `gatelogue-ingest`
 - `gatelogue-types` (ts): fix `stops` field inside `RailCompany`
 - **Data v9**
   - `ref_stop`, `ref_station` removed from `BusLine`, `RailLine`, `SeaLine`
@@ -182,6 +182,6 @@
 
 ## v2.0.0+8 (20250501)
 
-- `gatelogue-aggregator` can be reasonably called stable
+- `gatelogue-ingest` can be reasonably called stable
 - type format can be reasonably called stable
 - `gateloge-types` for ts, rs, py are stable

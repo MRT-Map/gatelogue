@@ -1,0 +1,132 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gatelogue-ingest"
+dynamic = ["version"]
+description = ''
+#readme = "../README.md"
+requires-python = ">=3.13"
+license = "GPL-3.0-only"
+keywords = ["gatelogue", "mrt", "minecart rapid transit"]
+authors = [
+  { name = "MRT Mapping Services" },
+  { name = "7d", email = "61975820+iiiii7d@users.noreply.github.com" },
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: Implementation :: CPython",
+  # "Programming Language :: Python :: Implementation :: PyPy",
+  "Topic :: Games/Entertainment",
+  "Typing :: Typed",
+  "Private :: Do Not Upload",
+]
+dependencies = [
+  "gatelogue-types",
+  "click==8.5.1",
+  "msgspec==0.23.0",
+  "pandas==3.1.2",
+  "rich==15.0.0",
+  "wreq==0.13.1",
+  "BeautifulSoup4==4.15.0",
+  "wikitextparser==3.0.1",
+  "pyyaml==6.0.5"
+]
+
+[project.urls]
+Documentation = "https://mrt-map.github.io/gatelogue/docs"
+Issues = "https://github.com/mrt-map/gatelogue/issues"
+Source = "https://github.com/mrt-map/gatelogue"
+Changelog = "https://github.com/MRT-Map/gatelogue/blob/main/CHANGELOG.md"
+Homepage = "https://mrt-map.github.io/gatelogue"
+
+[project.scripts]
+gatelogue-ingest = "gatelogue_ingest.cli:gatelogue_ingest"
+
+[tool.hatch]
+lock-envs = true
+
+[tool.hatch.version]
+path = "src/gatelogue_ingest/__about__.py"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.envs.default]
+workspace.members = [
+  { path = "../gatelogue-types-py", features = ["dev"] }
+]
+workspace.parallel = true
+post-install-commands = [
+  "hatch run uv pip install -e . && hatch run uv pip install -e ../gatelogue-types-py",
+]
+
+[tool.hatch.envs.docs]
+extra-dependencies = [
+  "sphinx==9.2.0", 
+  "sphinxcontrib-programoutput==0.20", 
+  "sphinx-codeautolink==0.20.0", 
+  "sphinx_rtd_theme==3.1.1", 
+]
+[tool.hatch.envs.docs.scripts]
+build = """
+  cd docs &&
+  cp _templates/custom-class-template-temp.rst _templates/custom-class-template.rst &&
+  make html &&
+  cp _templates/custom-class-template-actual.rst _templates/custom-class-template.rst &&
+  make html &&
+  rm _templates/custom-class-template.rst &&
+  cd ..
+"""
+
+[tool.coverage.run]
+source_pkgs = ["gatelogue_ingest", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/gatelogue_ingest/__about__.py",
+]
+
+[tool.coverage.paths]
+gatelogue_ingest = ["src/gatelogue_ingest", "*/gatelogue-ingest/src/gatelogue_ingest"]
+tests = ["tests", "*/gatelogue-ingest/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+
+[[tool.hatch.envs.hatch-test.matrix]]
+python = ["3.15", "3.14", "3.13"]
+
+[tool.ruff.lint]
+ignore = [
+  "PLR2004", # magic variables
+  "ARG002", # unused arguments
+  "S101", # assert
+  "C408", # dict(a=b)
+  "SLF001", # private members
+]
+
+[tool.hatch.envs.hatch-check-code]
+dependencies = ["ruff==0.17.8"]
+
+[tool.hatch.envs.hatch-check-fmt]
+dependencies = ["ruff==0.17.8"]
+
+[tool.hatch.envs.hatch-check-types]
+dependencies = ["pyrefly==1.5.3"]
+
+[tool.pyrefly.errors]
+bad-param-name-override = false
+
+[tool.uv]
+exclude-newer-package = { ruff = "0 days", pyrefly = "0 days" } # temp

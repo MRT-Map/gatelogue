@@ -7,20 +7,10 @@ import "package://github.com/iiiii7d/hk/releases/download/v2026.12.22+2.18.0/hk@
 
 local init = new Group {
     steps {
-        ["init_types_ts"] = new Step {
-            glob = "**/*"
-            dir = "gatelogue-types-ts"
-            check = "pnpm i --frozen-lockfile && pnpm compile-sql"
-        }
         ["init_client"] = new Step {
-            depends = List("init_types_ts")
             glob = "**/*"
             dir = "gatelogue-client"
             check = "pnpm i --frozen-lockfile"
-        }
-        ["copy-sql"] = new Step {
-            glob = "gatelogue-types-sql/**/*"
-            fix = "gatelogue-types-sql/copy.sh"
         }
     }
 }

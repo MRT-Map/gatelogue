@@ -735,8 +735,8 @@ instance/
 .scrapy
 
 # Sphinx documentation
-gatelogue-aggregator/docs/_build/
-gatelogue-aggregator/docs/_autosummary
+gatelogue-ingest/docs/_build/
+gatelogue-ingest/docs/_autosummary
 
 # PyBuilder
 .pybuilder/

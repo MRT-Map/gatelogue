@@ -4,8 +4,8 @@ arg "<v>" help="version"
 arg "<dv>" help="data version"
 '''
 run = [
-    'sed "s/__version__ = \".*\"/__version__ = \"${usage_v}\"/" -i gatelogue-aggregator/src/gatelogue_aggregator/__about__.py',
-    'sed "s/__data_version__ = \".*\"/__data_version__ = ${usage_dv}/" -i gatelogue-aggregator/src/gatelogue_aggregator/__about__.py',
+    'sed "s/__version__ = \".*\"/__version__ = \"${usage_v}\"/" -i gatelogue-ingest/src/gatelogue_ingest/__about__.py',
+    'sed "s/__data_version__ = \".*\"/__data_version__ = ${usage_dv}/" -i gatelogue-ingest/src/gatelogue_ingest/__about__.py',
     'sed "s/__version__ = \".*\"/__version__ = \"${usage_v}\"/" -i gatelogue-types-py/src/gatelogue_types/__about__.py',
     'sed "s/__data_version__ = \".*\"/__data_version__ = ${usage_dv}/" -i gatelogue-types-py/src/gatelogue_types/__about__.py',
     'sed "s/\"version\": \".*\"/\"version\": \"${usage_v}+${usage_dv}\"/" -i gatelogue-client/package.json',

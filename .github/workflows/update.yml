@@ -5,7 +5,7 @@ on:
     branches: ["main"]
     paths:
       [
-        "gatelogue-aggregator/**",
+        "gatelogue-ingest/**",
         "gatelogue-types-py/**",
         ".github/workflows/update.yml",
       ]

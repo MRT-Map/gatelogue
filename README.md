@@ -39,9 +39,9 @@
 
 Database of air, rail, sea, bus routes on the [Minecart Rapid Transit server](https://minecartrapidtransit.net).
 
-Data is aggregated by `gatelogue-aggregator`, as shown by `gatelogue-client` at https://mrt-map.github.io/gatelogue (air only). The data can then be retrieved in your application with `gatelogue-types` (py, rs, ts)
+Data is aggregated by `gatelogue-ingest`, as shown by `gatelogue-client` at https://mrt-map.github.io/gatelogue (air only). The data can then be retrieved in your application with `gatelogue-types` (py, rs, ts)
 
-Docs for the aggregator, data format, and type libraries are located at https://mrt-map.github.io/gatelogue/docs
+Docs for the ingest, data format, and type libraries are located at https://mrt-map.github.io/gatelogue/docs
 
 <!-- TODO: rework dev container
 ## development setup
@@ -56,7 +56,7 @@ if you'd rather do things locally, the easiest way to get started is with dev co
 
 congrats! you did it!
 
-run the aggregator with the command `gatelogue-aggregator run`
+run the ingest with the command `gatelogue-ingest run`
 
 run the client with the command `cd gatelogue-client` and `pnpm run dev`
 -->

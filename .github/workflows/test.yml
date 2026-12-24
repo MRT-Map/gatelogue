@@ -40,7 +40,7 @@ jobs:
               - '.config/**'
               - '.github/workflows/test.yml'
             python:
-              - 'gatelogue-aggregator/**'
+              - 'gatelogue-ingest/**'
               - 'gatelogue-types-py/**'
               - '.config/**'
               - '.github/workflows/test.yml'
