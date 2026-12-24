@@ -15,6 +15,12 @@ sdist = { url = "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c
 wheels = [{ url = "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl", upload-time = 2026-11-06T17:36:59Z, size = 126163, hashes = { sha256 = "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37" } }]
 
 [[packages]]
+name = "duckdb"
+version = "2.0.1"
+sdist = { url = "https://files.pythonhosted.org/packages/49/d8/ebb8ff07c617d1a8c25e7f7718a6955d2d5f7e539ec5219be1da478c0a42/duckdb-2.0.1.tar.gz", upload-time = 2026-11-20T13:35:52Z, size = 16997227, hashes = { sha256 = "5b3f493140e35b75298ee0fc606d98e3065e8601e64fe81b09326de7a6fd68e0" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/0d/3e/da0560077b09e964a42c9e4ec735610aaf24e8f010aa46d33c3ef62760e1/duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-11-20T13:35:45Z, size = 24944619, hashes = { sha256 = "39ffeb136abed770a496e5592a464f18a07b1543e7ddb1ff6453215e179f1647" } }]
+
+[[packages]]
 name = "markdown-it-py"
 version = "4.4.0"
 sdist = { url = "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz", upload-time = 2026-12-16T14:30:19Z, size = 266697, hashes = { sha256 = "fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503" } }
