@@ -1,4 +1,7 @@
-import gatelogue_types as gt
+from typing import Unpack
+from uuid import UUID
+
+from gatelogue_ingest.db import TownParams, TownRank, World
 import pandas as pd
 
 from gatelogue_ingest.config import Config
@@ -16,43 +19,43 @@ class TownList(Source):
             "town-list1",
             config,
         )
-        df1["World"] = "New"
+        df1["World"] = World.NEW
 
         df2 = get_csv(
             "https://docs.google.com/spreadsheets/d/1JSmJtYkYrEx6Am5drhSet17qwJzOKDI7tE7FxPx4YNI/export?format=csv&gid=1533469138",
             "town-list2",
             config,
         )
-        df2["World"] = "Old"
-        df2["Town Rank"] = "Unranked"
+        df2["World"] = World.OLD
+        df2["Town Rank"] = TownRank.UNRANKED
         self.df = pd.concat((df1, df2))
 
     def build(self, config: Config):
         for _, row in self.df.iterrows():
             if pd.isna(row["Town Name"]):
                 continue
-            gt.Town.create(
-                self.conn,
-                self.priority,
+            self._town(
                 name=row["Town Name"],
                 rank=row["Town Rank"]
                 if row["Town Name"] != "Arisa"
-                else "Unranked"
+                else TownRank.UNRANKED
                 if pd.isna(row["Town Rank"])
-                else "Premier",
+                else TownRank.PREMIER,
                 mayor=row["Mayor"] if pd.notna(row["Mayor"]) else "MRT Staff",
                 deputy_mayor=None if not row["Deputy Mayor"] or pd.isna(row["Deputy Mayor"]) else row["Deputy Mayor"],
                 world=row["World"],
                 coordinates=None if pd.isna(row["X"]) else (row["X"], row["Z"]),
             )
 
-        gt.Town.create(
-            self.conn,
-            self.priority,
+        self._town(
             name="Central City",
-            rank="Community",
+            rank=TownRank.COMMUNITY,
             mayor="MRT Staff",
             deputy_mayor=None,
-            world="New",
+            world=World.NEW,
             coordinates=(0, 0),
         )
+
+    def _town(self, **kwargs: Unpack[TownParams]) -> UUID:
+        self.gd.execute('INSERT INTO TownSource (i, src, name, rank, mayor, deputy_mayor) VALUES ($i, $src, $name, $rank, $mayor, $deputy_mayor)', dict(i=(i := self.located_node(**kwargs)), src=self.priority, **kwargs))
+        return i

@@ -1,8 +1,8 @@
-from typing import Literal
-
-import gatelogue_types as gt
+from typing import Literal, Unpack
+from uuid import UUID
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import SpawnWarpParams, SpawnWarpType, World
 from gatelogue_ingest.logging import INFO3, track
 from gatelogue_ingest.source import Source
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -12,8 +12,8 @@ class SpawnWarps(Source):
     name = "MRT Warp API"
 
     def build(self, config: Config):
-        search_dict: dict[Literal["premier", "terminus", "traincarts", "misc"], set] = {
-            "premier": {
+        search_dict: dict[SpawnWarpType, set] = {
+            SpawnWarpType.PREMIER: {
                 "Achowalogen",
                 "Airchester",
                 "Arisa",
@@ -46,7 +46,7 @@ class SpawnWarps(Source):
                 "Venceslo",
                 "Whitechapel",
             },
-            "terminus": {
+            SpawnWarpType.TERMINUS: {
                 "A1",
                 "A78",
                 "B0",
@@ -106,7 +106,7 @@ class SpawnWarps(Source):
                 "ZN59",
                 "ZS55",
             },
-            "traincarts": {
+            SpawnWarpType.TRAINCARTS: {
                 ("tc_aichalappa", "ANF Skytrain for Hotel Contest"),
                 ("tc_ellerton", "Ellerton Fosby Tram"),
                 ("tc_erzville_hc", "Erzville Hoverliner (boat)"),
@@ -119,7 +119,7 @@ class SpawnWarps(Source):
                 ("tc_serena", "Serena Metro (ticket required)"),
                 ("tc_treebark", "Treebark Gondola"),
             },
-            "misc": {
+            SpawnWarpType.MISC: {
                 ("CCHP", "Central City Heliport"),
                 ("CCTerminal", "Central City Warp Rail Terminal"),
                 ("MRTLand", "MRT Land"),
@@ -140,18 +140,21 @@ class SpawnWarps(Source):
                     if search_warp != warp.name:
                         continue
 
-                    gt.SpawnWarp.create(
-                        self.conn,
-                        self.priority,
+                    self._spawn_warp(
                         name=name,
                         warp_type=ty,
                         world=warp.world,
                         coordinates=warp.coordinates,
                     )
 
-        gt.SpawnWarp.create(
-            self.conn, self.priority, name="Old World", warp_type="portal", world="Old", coordinates=(0, 0)
+        self._spawn_warp(
+            name="Old World", warp_type=SpawnWarpType.PORTAL, world=World.OLD, coordinates=(0, 0)
         )
-        gt.SpawnWarp.create(
-            self.conn, self.priority, name="Space World", warp_type="portal", world="Space", coordinates=(0, 0)
+        self._spawn_warp(
+            name="Space World", warp_type=SpawnWarpType.PORTAL, world=World.SPACE, coordinates=(0, 0)
         )
+
+    def _spawn_warp(self, **kwargs: Unpack[SpawnWarpParams]) -> UUID:
+        self.gd.execute('INSERT INTO SpawnWarpSource (i, src, name, warp_type) VALUES ($i, $src, $name, $warp_type)', dict(i=(i := self.located_node(**kwargs)), src=self.priority, **kwargs))
+        return i
+

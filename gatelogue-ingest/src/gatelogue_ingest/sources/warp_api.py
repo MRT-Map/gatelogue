@@ -5,10 +5,10 @@ from math import ceil
 from typing import ClassVar
 from uuid import UUID
 
-import gatelogue_types as gt
 import msgspec
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.downloader import get_url
 from gatelogue_ingest.logging import INFO1, progress_bar
 
@@ -33,11 +33,11 @@ class Warp(msgspec.Struct):
         return round(self.x), round(self.z)
 
     @property
-    def world(self) -> gt.World | None:
+    def world(self) -> World | None:
         return (
-            "New"
+            World.NEW
             if self.world_uuid == UUID("253ced62-9637-4f7b-a32d-4e3e8e767bd1")
-            else "Old"
+            else World.OLD
             if self.world_uuid == UUID("59e29aa1-7e98-4d40-bac7-594905b734a9")
             else None
         )

@@ -23,7 +23,7 @@ CREATE TABLE Node
 );
 CREATE TABLE NodeSource
 (
-    i   UUID     NOT NULL,
+    i   UUID     NOT NULL DEFAULT uuidv7(),
     src UTINYINT NOT NULL REFERENCES Source (priority),
     PRIMARY KEY (i, src)
 );
@@ -40,7 +40,7 @@ CREATE TABLE NodeLocation
 CREATE TABLE NodeLocationSource
 (
     i     UUID NOT NULL,
-    src   UUID NOT NULL,
+    src   UTINYINT NOT NULL,
     PRIMARY KEY (i, src),
     FOREIGN KEY (i, src) REFERENCES NodeSource (i, src),
 
@@ -291,9 +291,9 @@ CREATE TABLE BusStop
     company    UUID NOT NULL,
     FOREIGN KEY (company) REFERENCES BusCompany (i),
 
-    codes      TEXT[],
+    codes      TEXT[] NOT NULL,
+    tech_modes BusTechMode[] NOT NULL,
     name       TEXT,
-    tech_modes BusTechMode[],
 );
 CREATE TABLE BusStopSource
 (
@@ -305,9 +305,9 @@ CREATE TABLE BusStopSource
     company    UUID     NOT NULL,
     FOREIGN KEY (company, src) REFERENCES BusCompanySource (i, src),
 
-    codes      TEXT[],
+    codes      TEXT[] NOT NULL,
+    tech_modes BusTechMode[] NOT NULL,
     name       TEXT,
-    tech_modes BusTechMode[],
 );
 CREATE MACRO bus_stop_lines(ii UUID) AS TABLE
 SELECT DISTINCT BusConnection.line
@@ -477,9 +477,9 @@ CREATE TABLE SeaStop
     company    UUID NOT NULL,
     FOREIGN KEY (company) REFERENCES SeaCompany (i),
 
-    codes      TEXT[],
+    codes      TEXT[] NOT NULL,
+    tech_modes SeaTechMode[] NOT NULL,
     name       TEXT,
-    tech_modes SeaTechMode[],
 );
 CREATE TABLE SeaStopSource
 (
@@ -491,9 +491,9 @@ CREATE TABLE SeaStopSource
     company    UUID     NOT NULL,
     FOREIGN KEY (company, src) REFERENCES SeaCompanySource (i, src),
 
-    codes      TEXT[],
+    codes      TEXT[] NOT NULL,
+    tech_modes SeaTechMode[] NOT NULL,
     name       TEXT,
-    tech_modes SeaTechMode[],
 );
 CREATE MACRO sea_stop_lines(ii UUID) AS TABLE
 SELECT DISTINCT SeaConnection.line
@@ -663,9 +663,9 @@ CREATE TABLE RailStation
     company    UUID NOT NULL,
     FOREIGN KEY (company) REFERENCES RailCompany (i),
 
-    codes      TEXT[],
+    codes      TEXT[] NOT NULL,
+    tech_modes RailTechMode[] NOT NULL,
     name       TEXT,
-    tech_modes RailTechMode[],
 );
 CREATE TABLE RailStationSource
 (
@@ -677,9 +677,9 @@ CREATE TABLE RailStationSource
     company    UUID     NOT NULL,
     FOREIGN KEY (company, src) REFERENCES RailCompanySource (i, src),
 
-    codes      TEXT[],
+    codes      TEXT[] NOT NULL,
+    tech_modes RailTechMode[] NOT NULL,
     name       TEXT,
-    tech_modes RailTechMode[],
 );
 CREATE MACRO rail_station_lines(ii UUID) AS TABLE
 SELECT DISTINCT RailConnection.line

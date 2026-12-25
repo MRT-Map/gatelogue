@@ -4,7 +4,6 @@ import contextlib
 import os
 from collections.abc import Callable, Container, Iterable, Sized
 
-import gatelogue_types as gt
 import rich
 import rich.progress
 

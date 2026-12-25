@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Literal, cast
 import msgspec
 import rich
 
-from gatelogue_ingest import db
+from gatelogue_ingest.db import DB
 from gatelogue_ingest.logging import ERROR, INFO1, INFO2, RESULT, report, track
 from gatelogue_ingest.sources.dynmap_markers import DynmapMarkers
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -24,7 +24,13 @@ if TYPE_CHECKING:
 class GatelogueData:
     def __init__(self, config: Config, sources: Iterable[type[Source]], database=":memory:"):
         self.config = config
-        self._build_sources(sources, database)
+
+        for i, source in enumerate(sources):
+            source.priority = i
+        self.gd = DB(database)
+
+        self._prepare_aircraft()
+        self._build_sources(sources)
 
         prev_length: int | None = None
         for pass_ in range(1, 10):
@@ -43,17 +49,11 @@ class GatelogueData:
         self._shared_facility()
         self.gd.conn.execute("VACUUM")
 
-    def _build_sources(self, sources: Iterable[type[Source]], database=":memory:"):
-        for i, source in enumerate(sources):
-            source.priority = i
-        self.gd = db.create(database)
-
-        self._prepare_aircraft()
-
+    def _build_sources(self, sources: Iterable[type[Source]]):
         with ThreadPoolExecutor(max_workers=self.config.max_workers) as executor:
             warp_api_thread: Future = executor.submit(WarpAPI.prepare, self.config)
             dynmap_markers_thread: Future = executor.submit(DynmapMarkers.prepare, self.config)
-            source_instances: list[Source] = list(executor.map(lambda s: s(self.config, self.gd.conn), sources))
+            source_instances: list[Source] = list(executor.map(lambda s: s(self.config, self.gd), sources))
             warp_api_thread.result()
             dynmap_markers_thread.result()
 
@@ -74,16 +74,7 @@ class GatelogueData:
         with (Path(__file__).parent / "sources" / "air" / "aircraft.yaml").open() as f:
             file = msgspec.yaml.decode(f.read(), type=list[Yaml])
 
-        for aircraft in file:
-            gt.Aircraft.create(
-                self.gd.conn,
-                name=aircraft.name,
-                manufacturer=aircraft.manu,
-                width=aircraft.w,
-                height=aircraft.h,
-                length=aircraft.l,
-                mode=aircraft.mode,
-            )
+        self.gd.executemany("INSERT INTO Aircraft (name, manufacturer, width, height, length, tech_mode) VALUES ($name, $manufacturer, $width, $height, $length, $tech_mode)", file)
 
     def _merge_equivalent_nodes(self, pass_: int):
         merged: set[int] = set()
