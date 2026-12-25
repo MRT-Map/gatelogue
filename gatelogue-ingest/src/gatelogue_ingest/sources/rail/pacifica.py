@@ -1,7 +1,7 @@
 import re
 
 from gatelogue_ingest.config import Config
-from gatelogue_ingest.db import RailTechMode, Technology, RailMode
+from gatelogue_ingest.db import RailMode, RailTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import RailSource
 
@@ -22,7 +22,13 @@ class Pacifica(RailSource):
             line_name = match.group("name")
             if "Planned" in line_name or "Colwyn" in line_name:
                 continue
-            line = self.line(code=line_name, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.TRAINCARTS, mode=RailMode.TRAIN), colour="#008080")
+            line = self.line(
+                code=line_name,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.TRAINCARTS, mode=RailMode.TRAIN),
+                colour="#008080",
+            )
 
             builder = self.builder(line)
             for name in match.group("stations").split("\n|-\n"):

@@ -19,7 +19,13 @@ class CVCExpress(RailSource):
         for h3 in self.html.find_all("h3"):
             line_code_name: str = h3.find("span", class_="mw-headline").string  # pyrefly: ignore [missing-attribute]
             line_code, line_name = line_code_name.split(" -- ")
-            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.TRAINCARTS, mode=RailMode.TRAIN), colour="#c00")
+            line = self.line(
+                code=line_code,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.TRAINCARTS, mode=RailMode.TRAIN),
+                colour="#c00",
+            )
 
             ul = h3.find_next("ul")
             builder = self.builder(line)

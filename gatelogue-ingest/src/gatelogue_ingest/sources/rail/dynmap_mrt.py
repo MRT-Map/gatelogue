@@ -1,7 +1,7 @@
-from gatelogue_ingest.db import World
 import re
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.logging import INFO3, track
 from gatelogue_ingest.source import RailSource
 from gatelogue_ingest.sources.dynmap_markers import DynmapMarkers

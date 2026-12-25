@@ -382,7 +382,11 @@ class Tennoji(RegexWikiAirline):
 
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+            if matches["code"].startswith("H")
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        )
 
 
 @AIRLINE_SOURCES.append
@@ -661,7 +665,9 @@ class SouthWeast(AirSource):
                 flight_code2=flight_code,
                 airport1_name=airport1_name,
                 airport2_name=airport2_name,
-                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if flight_code.startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+                if flight_code.startswith("H")
+                else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
             )
 
 
@@ -694,7 +700,9 @@ class UtopiAir(AirSource):
                     flight_code2=flight_code,
                     airport1_name=airport1_name,
                     airport2_name=airport2_name,
-                    tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE) if int(flight_code) >= 500 else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
+                    tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE)
+                    if int(flight_code) >= 500
+                    else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
                 )
 
 

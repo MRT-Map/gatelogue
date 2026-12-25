@@ -1,8 +1,8 @@
-from gatelogue_ingest.db import World
 import difflib
 import re
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.downloader import get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import BusSource
 from gatelogue_ingest.sources.warp_api import WarpAPI

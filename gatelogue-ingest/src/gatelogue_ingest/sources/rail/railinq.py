@@ -1,7 +1,7 @@
 import bs4
 
 from gatelogue_ingest.config import Config
-from gatelogue_ingest.db import RailTechMode, Technology, RailMode
+from gatelogue_ingest.db import RailMode, RailTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_html, get_wiki_link
 from gatelogue_ingest.source import RailSource
 
@@ -29,7 +29,13 @@ class RaiLinQ(RailSource):
             line_name = line_table.find("th").find_all("span", style="color:white;")[1].i.string
 
             line_colour = "#ff5500" if line_code.startswith("IC") else "#ffaa00"
-            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour=line_colour)
+            line = self.line(
+                code=line_code,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
+                colour=line_colour,
+            )
 
             builder = self.builder(line)
             for b in line_table.p.find_all("b"):  # pyrefly: ignore [missing-attribute]

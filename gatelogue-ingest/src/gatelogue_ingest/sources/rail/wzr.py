@@ -30,7 +30,13 @@ class WZR(RailSource):
                 continue
             line_name = result.group("name") or result.group("name2")
             line_code = result.group("code") or line_name
-            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#aa0000")
+            line = self.line(
+                code=line_code,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
+                colour="#aa0000",
+            )
 
             builder = self.builder(line)
             for tr in table.find_all("tr"):
@@ -49,7 +55,13 @@ class WZR(RailSource):
             ("10", "Centrale Line"),
         ):
             wiki = get_wiki_text(line_name, config)
-            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#aa0000")
+            line = self.line(
+                code=line_code,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
+                colour="#aa0000",
+            )
 
             builder = self.builder(line)
             for result in re.finditer(
@@ -70,7 +82,13 @@ class WZR(RailSource):
             ("8", "Ismael Line"),
         ):
             wiki = get_wiki_text(line_name, config)
-            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#aa0000")
+            line = self.line(
+                code=line_code,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
+                colour="#aa0000",
+            )
 
             builder = self.builder(line)
             for result in re.finditer(

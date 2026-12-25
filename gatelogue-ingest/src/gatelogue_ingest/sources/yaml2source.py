@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import itertools
 import re
-from typing import TYPE_CHECKING, ClassVar, Generic, Literal, TypedDict, TypeVar
+from typing import TYPE_CHECKING, ClassVar, TypedDict
 from uuid import UUID
 
 import msgspec
@@ -34,6 +34,7 @@ class YamlRoute(msgspec.Struct):
     stations: list[str]
     forward_direction: DirectionLabel = DirectionLabelSentinel.DEFAULT_DIRECTION
     backward_direction: DirectionLabel = DirectionLabelSentinel.DEFAULT_DIRECTION
+
 
 class YamlLine[TechMode: (BusTechMode, RailTechMode, SeaTechMode)](msgspec.Struct):
     name: str
@@ -236,6 +237,7 @@ class BusYaml2Source(Yaml2Source[BusLineBuilder], BusSource):
 
     def _builder(self, line: UUID) -> BusLineBuilder:
         return self.builder(line)
+
 
 class SeaYaml2Source(Yaml2Source[SeaLineBuilder], SeaSource):
     TechMode = SeaTechMode

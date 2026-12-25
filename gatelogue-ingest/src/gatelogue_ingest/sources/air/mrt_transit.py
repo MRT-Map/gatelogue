@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from gatelogue_ingest.db import AirTechMode, Technology, AirMode
-from uuid import UUID
 import re
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 import pandas as pd
 
+from gatelogue_ingest.db import AirMode, AirTechMode, Technology
 from gatelogue_ingest.downloader import get_csv
 from gatelogue_ingest.logging import INFO3, track
 from gatelogue_ingest.source import AirSource
@@ -91,7 +91,7 @@ class MRTTransit(AirSource):
                     names.update({"UCWT International Airport", "UCWTIA"})
 
                 world = airport_world if pd.notna(airport_world) else None
-                tech_mode=AirTechMode(tech=Technology.WARP, mode=mode)
+                tech_mode = AirTechMode(tech=Technology.WARP, mode=mode)
 
                 airport = self.airport(code=airport_code, tech_modes=[tech_mode], names=list(names), world=world)
 

@@ -57,5 +57,8 @@ class TownList(Source):
         )
 
     def _town(self, **kwargs: Unpack[TownParams]) -> UUID:
-        self.gd.execute('INSERT INTO TownSource (i, src, name, rank, mayor, deputy_mayor) VALUES ($i, $src, $name, $rank, $mayor, $deputy_mayor)', dict(i=(i := self.located_node(**kwargs)), src=self.priority, **kwargs))
+        self.gd.execute(
+            "INSERT INTO TownSource (i, src, name, rank, mayor, deputy_mayor) VALUES ($i, $src, $name, $rank, $mayor, $deputy_mayor)",
+            dict(i=(i := self.located_node(**kwargs)), src=self.priority, **kwargs),
+        )
         return i

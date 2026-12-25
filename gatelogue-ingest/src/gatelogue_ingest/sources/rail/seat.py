@@ -25,7 +25,13 @@ class SEAT(RailSource):
                 else:
                     continue
 
-            line = self.line(code=line_name, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#000080")
+            line = self.line(
+                code=line_name,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
+                colour="#000080",
+            )
 
             line_table = h3.find_next("table")
             # pyrefly: ignore [not-iterable]

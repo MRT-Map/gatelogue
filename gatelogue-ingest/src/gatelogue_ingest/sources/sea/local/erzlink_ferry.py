@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from uuid import UUID
 from pathlib import Path
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from gatelogue_ingest.sources.yaml2source import SeaYaml2Source, YamlLine, YamlRoute
 
