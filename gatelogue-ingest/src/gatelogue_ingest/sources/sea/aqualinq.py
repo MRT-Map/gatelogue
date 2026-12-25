@@ -3,6 +3,7 @@ import re
 import bs4
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import SeaMode, SeaTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_html, get_wiki_link
 from gatelogue_ingest.source import SeaSource
 
@@ -23,7 +24,7 @@ class AquaLinQ(SeaSource):
                 continue
             line_code = match.group(1)
             line_name = match.group(2)
-            line = self.line(code=line_code, company=company, name=line_name, mode="warp ferry")
+            line = self.line(code=line_code, company=company, name=line_name, tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY),)
 
             # pyrefly: ignore [missing-attribute]
             p: bs4.Tag = h3.next_sibling.next_sibling.next_sibling.next_sibling.next_sibling
@@ -34,6 +35,6 @@ class AquaLinQ(SeaSource):
                 if line_code == "AQ1800"
                 else (b.string for b in p.find_all("b") if b.string)
             ):
-                builder.add(self.stop(codes={b}, name=b, company=company))
+                builder.add(self.stop(codes=[b], name=b, company=company))
 
             builder.connect()

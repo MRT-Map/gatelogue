@@ -2,6 +2,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import RailMode, RailTechMode, Technology
 from gatelogue_ingest.downloader import get_json, get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import RailSource
 
@@ -46,7 +47,7 @@ class BluRail(RailSource):
                 else "#0c4a9e"
             )
 
-            line = self.line(code=line_code, name=line_name, company=company, mode="warp", colour=line_colour)
+            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour=line_colour)
 
             builder = self.builder(line)
             for result in re.finditer(re.compile(r"\|-\n\|(?!<s>)(?P<code>.*?)\n\|(?P<name>.*?)\n"), wiki):
@@ -54,12 +55,12 @@ class BluRail(RailSource):
                 if code.startswith("BLUTRAIN"):
                     continue
                 codes = {
-                    "IKA": {"UIK"},
-                    "SPN": {"FDR"},
-                    "ILI": {"ITC"},
-                    **({"MCN": {"MUR"}} if line_code == "12" else {}),
-                    **({"NFD": {"NFD15"}} if line_code == "15" else {}),
-                }.get(code, {code})
+                    "IKA": ["UIK"],
+                    "SPN": ["FDR"],
+                    "ILI": ["ITC"],
+                    **({"MCN": ["MUR"]} if line_code == "12" else {}),
+                    **({"NFD": ["NFD15"]} if line_code == "15" else {}),
+                }.get(code, [code])
                 name = result.group("name").strip()
                 if name == "":
                     continue

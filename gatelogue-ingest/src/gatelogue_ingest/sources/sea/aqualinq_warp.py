@@ -1,6 +1,7 @@
 import pandas as pd
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.downloader import get_url
 from gatelogue_ingest.source import SeaSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -47,5 +48,5 @@ class AquaLinQWarp(SeaSource):
         for warp in WarpAPI.from_user("1143017d-0f09-4b33-afdd-e5b9eb76797c"):
             if warp.name not in self.d or (name := self.d[warp.name]) in names:
                 continue
-            self.stop(codes={name}, company=company, name=name, world="New", coordinates=warp.coordinates)
+            self.stop(codes=[name], company=company, name=name, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

@@ -1,3 +1,4 @@
+from gatelogue_ingest.db import World
 import re
 
 from gatelogue_ingest.config import Config
@@ -28,10 +29,10 @@ class DynmapMRT(RailSource):
                 name = None if (result := re.search(r"(.*) \((.*?)\)", vv["label"])) is None else result.group(1)
                 if name is not None:
                     name = name.strip().removesuffix("Station")
-                self.station(codes={code}, company=company, coordinates=coordinates, name=name, world="New")
+                self.station(codes=[code], company=company, coordinates=coordinates, name=name, world=World.NEW)
 
         for k, v in DynmapMarkers.old["old"]["markers"].items():
             code = "Old-" + k.upper()
             coordinates = (v["x"], v["z"])
             name = None if (result := re.search(r"(.*) \((.*?)\)", v["label"])) is None else result.group(1).strip()
-            self.station(codes={code}, company=company, coordinates=coordinates, name=name, world="Old")
+            self.station(codes=[code], company=company, coordinates=coordinates, name=name, world=World.OLD)

@@ -1,4 +1,5 @@
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.source import RailSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
 
@@ -17,9 +18,9 @@ class RailNorthWarp(RailSource):
             if code in codes:
                 continue
             self.station(
-                codes={code},
+                codes=[code],
                 company=company,
-                world="New",
+                world=World.NEW,
                 coordinates=warp.coordinates,
             )
             codes.append(code)

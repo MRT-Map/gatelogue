@@ -1,6 +1,7 @@
 import re
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import RailMode, RailTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_text
 from gatelogue_ingest.source import RailSource
 
@@ -50,7 +51,7 @@ class WikiMRT(RailSource):
         company = self.company(name="MRT")
 
         for line_code, line_name, line_colour, text in self.lines:
-            line = self.line(code=line_code, company=company, name=line_name, colour=line_colour, mode="cart")
+            line = self.line(code=line_code, company=company, name=line_name, colour=line_colour, tech_mode=RailTechMode(tech=Technology.MINECART, mode=RailMode.TRAIN))
             builder = self.builder(line)
             for match in re.finditer(
                 re.compile(r"{{station\|open\|[^|]*?\|(?:c=white\|)?(?P<code>[^|]*?)\|(?P<transfers>.*?)}}\s*\n"), text
@@ -65,7 +66,7 @@ class WikiMRT(RailSource):
                     codes.add(new_code)
                 if line_code.startswith("Old"):
                     codes = {"Old-" + a for a in codes}
-                builder.add(self.station(codes=codes, company=company))
+                builder.add(self.station(codes=list(codes), company=company))
 
             if line_code in ("C", "U"):
                 builder.connect_circle(forward_direction="clockwise", backward_direction="anticlockwise")

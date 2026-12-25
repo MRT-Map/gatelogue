@@ -30,6 +30,7 @@ class WZF(SeaSource):
             line_name = result.group("name")
             line_code = result.group("code")
             line = self.line(code=line_code, name=line_name, company=company)
+            line_colour = None
 
             builder = self.builder(line)
             for tr in table.find_all("tr"):
@@ -39,9 +40,10 @@ class WZF(SeaSource):
                 name = "".join(tr("td")[2].strings)
                 if "planned" in name:
                     continue
-                builder.add(self.stop(codes={code}, name=name, company=company))
+                builder.add(self.stop(codes=[code], name=name, company=company))
 
-                colour = tr("td")[1].attrs["style"].split(":")[1]  # pyrefly: ignore [missing-attribute]
-                line.colour = colour
+                line_colour = tr("td")[1].attrs["style"].split(":")[1]  # pyrefly: ignore [missing-attribute]
+
+            self.gd.execute("UPDATE SeaLineSource SET colour = ?1 WHERE i = ?2", (line_colour, line))
 
             builder.connect()

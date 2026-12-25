@@ -151,7 +151,7 @@ class Yaml2Source[Builder: (RailLineBuilder, BusLineBuilder, SeaLineBuilder)](So
                         platform_codes[name] = forward_code, backward_code
                     builder.add(
                         self._station(
-                            codes={code},
+                            codes=[code],
                             name=name,
                             company=company,  # pyrefly: ignore [bad-argument-type]
                         )
@@ -171,7 +171,7 @@ class Yaml2Source[Builder: (RailLineBuilder, BusLineBuilder, SeaLineBuilder)](So
 
         for code, (x, z) in file.coords.items():
             self._station(
-                codes={code},
+                codes=[code],
                 company=company,  # pyrefly: ignore [bad-argument-type]
                 world=file.world,
                 coordinates=(x, z),

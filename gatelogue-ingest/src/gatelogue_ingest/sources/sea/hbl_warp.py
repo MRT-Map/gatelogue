@@ -5,6 +5,7 @@ import re
 import rich
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.logging import ERROR
 from gatelogue_ingest.source import SeaSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -165,7 +166,7 @@ class HBLWarp(SeaSource):
                 elif result.group(2) in ("22", "24", "51", "55"):
                     name += " (north)"
 
-            self.stop(codes={name}, company=company, name=name, world="New", coordinates=warp.coordinates)
+            self.stop(codes=[name], company=company, name=name, world=World.NEW, coordinates=warp.coordinates)
             with contextlib.suppress(ValueError):
                 names.remove(name)
 

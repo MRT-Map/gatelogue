@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING, ClassVar
 
 import pandas as pd
 
+from gatelogue_ingest.db import AirMode, AirTechMode, Technology
 from gatelogue_ingest.downloader import get_csv, get_wiki_html, get_wiki_link
 from gatelogue_ingest.source import AirSource
 from gatelogue_ingest.sources.air.wiki_airport import RegexWikiAirport
 
 if TYPE_CHECKING:
     import bs4
-    import gatelogue_types as gt
 
     from gatelogue_ingest.config import Config
 
@@ -58,11 +58,11 @@ class MWT(RegexWikiAirport):
         )
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         code = matches["code"]
         if code.isdigit() and 83 <= int(code) <= 103:
-            return "helicopter"
-        return "warp plane"
+            return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -76,8 +76,8 @@ class KEK(RegexWikiAirport):
         return 11 if int(matches["code"]) > 100 else None
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
-        return "warp plane" if int(matches["code"]) > 100 else "seaplane"
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE) if int(matches["code"]) > 100 else AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -120,8 +120,8 @@ class CHB(RegexWikiAirport):
         return 33 if matches["code"].isdigit() and int(matches["code"]) >= 25 else 15
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
-        return "helicopter" if matches["code"].startswith("H") else "warp plane"
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -157,7 +157,7 @@ class DJE(AirSource):
     def build(self, config: Config):
         airport = self.airport(
             code="DJE",
-            names={"Deadbush Johnston-Euphorial Airport"},
+            names=["Deadbush Johnston-Euphorial Airport"],
             link=get_wiki_link("Deadbush Johnston-Euphorial Airport"),
         )
 
@@ -177,7 +177,7 @@ class DJE(AirSource):
                         airport=airport,
                         airline=None if airline is None else self.airline(name=airline),
                         width=width,
-                        mode="warp plane",
+                        tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
                     )
             elif caption == "Terminal 2":
                 concourse = ""
@@ -194,7 +194,7 @@ class DJE(AirSource):
                         airport=airport,
                         airline=None if airline is None else self.airline(name=airline),
                         width=15,
-                        mode="warp plane",
+                        tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
                     )
 
 
@@ -242,9 +242,9 @@ class DFM(RegexWikiAirport):
         )
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         code = int(matches["code"])
-        return "helicopter" if code in (72, 73, 35, 36, 37, 62, 63, 64) else "warp plane"
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if code in (72, 73, 35, 36, 37, 62, 63, 64) else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -257,7 +257,7 @@ class DBI(AirSource):
 
     def build(self, config: Config):
         airport = self.airport(
-            code="DBI", names={"Deadbush International Airport"}, link=get_wiki_link("Deadbush International Airport")
+            code="DBI", names=["Deadbush International Airport"], link=get_wiki_link("Deadbush International Airport")
         )
 
         for table in self.html("table"):
@@ -283,7 +283,7 @@ class DBI(AirSource):
                     airport=airport,
                     airline=None if airline is None else self.airline(name=airline),
                     width=width,
-                    mode="warp plane",
+                    tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
                 )
 
 
@@ -300,8 +300,8 @@ class GSM(RegexWikiAirport):
         return 13
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
-        return "helicopter" if matches["code"].startswith("H") else "warp plane"
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -335,9 +335,9 @@ class CIA(RegexWikiAirport):
     )
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         code = matches["code"]
-        return "helicopter" if code.startswith("H") else "warp plane"
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if code.startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
     @staticmethod
     def width(matches: dict[str, str]) -> int | None:
@@ -359,8 +359,8 @@ class ERZ(RegexWikiAirport):
         return 39 if code in ("A10", "A11", "A12", "B11", "B12") else 15
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
-        return "helicopter" if matches["code"].startswith("H") else "warp plane"
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -372,8 +372,8 @@ class ERZ2(RegexWikiAirport):
     )
 
     @staticmethod
-    def mode(_matches: dict[str, str]) -> gt.AirMode | None:
-        return "seaplane"
+    def tech_mode(_matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -398,9 +398,9 @@ class ATC(RegexWikiAirport):
         )
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         code = matches["code"]
-        return "helicopter" if code.startswith("H") else "warp plane"
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if code.startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
 
 @AIRPORT_SOURCES.append
@@ -418,7 +418,7 @@ class AIX(AirSource):
 
     def build(self, config: Config):
         airport = self.airport(
-            code="AIX", names={"Aurora International Airport"}, link=get_wiki_link("Aurora International Airport")
+            code="AIX", names=["Aurora International Airport"], link=get_wiki_link("Aurora International Airport")
         )
 
         d = list(zip(self.df["Gate ID"], self.df["Gate Size"], self.df["Company"], strict=False))
@@ -436,7 +436,7 @@ class AIX(AirSource):
                 airport=airport,
                 airline=self.airline(name=airline) if pd.notna(airline) and airline != "Unavailable" else None,
                 width=gate_width,
-                mode="warp plane",
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
             )
 
 
@@ -455,7 +455,7 @@ class LAR(AirSource):
     def build(self, config: Config):
         airport = self.airport(
             code="LAR",
-            names={"Larkspur Lilyflower International Airport"},
+            names=["Larkspur Lilyflower International Airport"],
             link=get_wiki_link("Larkspur Lilyflower International Airport"),
         )
 
@@ -467,7 +467,7 @@ class LAR(AirSource):
                 airport=airport,
                 airline=self.airline(name=airline) if pd.notna(airline) and airline != "?" else None,
                 width=41 if size == "M" else 15 if size in ("S", "H") else None,
-                mode="helicopter" if size == "H" else "warp plane",
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if size == "H" else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
             )
 
 
@@ -485,7 +485,7 @@ class LFA(AirSource):
 
     def build(self, config: Config):
         airport = self.airport(
-            code="LFA", names={"Larkspur Frankford Airfield"}, link=get_wiki_link("Larkspur Frankford Airfield")
+            code="LFA", names=["Larkspur Frankford Airfield"], link=get_wiki_link("Larkspur Frankford Airfield")
         )
 
         d = list(zip(self.df["Gate"], self.df["Size"], self.df["Airline"], self.df["Status"], strict=False))
@@ -496,7 +496,7 @@ class LFA(AirSource):
                 airport=airport,
                 airline=self.airline(name=airline) if pd.notna(airline) and airline != "?" else None,
                 width=15 if size == "S" else None,
-                mode="warp plane",
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
             )
 
 
@@ -518,7 +518,7 @@ class SWH(AirSource):
 
     def build(self, config: Config):
         self.airport(
-            code="SWH", names={"Southwold International Airport"}, link=get_wiki_link("Southwold International Airport")
+            code="SWH", names=["Southwold International Airport"], link=get_wiki_link("Southwold International Airport")
         )
 
 
@@ -528,5 +528,5 @@ class EXH(AirSource):
 
     def build(self, config: Config):
         self.airport(
-            code="EXH", names={"Essex Municipal Helport", "Essex Heliport"}, link=get_wiki_link("Essex Heliport")
+            code="EXH", names=["Essex Municipal Helport", "Essex Heliport"], link=get_wiki_link("Essex Heliport")
         )

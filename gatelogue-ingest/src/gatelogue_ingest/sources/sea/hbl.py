@@ -4,6 +4,7 @@ import re
 import bs4
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import SeaMode, SeaTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_html, get_wiki_link
 from gatelogue_ingest.source import SeaSource
 
@@ -25,15 +26,15 @@ class HBL(SeaSource):
 
                 # pyrefly: ignore [missing-attribute]
                 line_colour: str = re.match(r"background-color:\s*([^;]*)", p.span.attrs["style"]).group(1)
-                line = self.line(code=line_code, company=company, name=line_name, colour=line_colour, mode="warp ferry")
+                line = self.line(code=line_code, company=company, name=line_name, colour=line_colour, tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY),)
 
                 docks = []
                 for li in ul.find_all("li"):
                     if "Planned" in li.strings:
                         continue
                     stop_name = "".join(li.strings)
-                    stop = self.stop(codes={stop_name}, name=stop_name, company=company)
-                    docks.append(self.dock(code=line.code, stop=stop))
+                    stop = self.stop(codes=[stop_name], name=stop_name, company=company)
+                    docks.append(self.dock(code=line_code, stop=stop))
 
                 if len(docks) == 0:
                     continue

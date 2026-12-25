@@ -1,6 +1,7 @@
 import bs4
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import RailMode, RailTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_html, get_wiki_link
 from gatelogue_ingest.source import RailSource
 
@@ -24,7 +25,7 @@ class SEAT(RailSource):
                 else:
                     continue
 
-            line = self.line(code=line_name, name=line_name, company=company, mode="warp", colour="#000080")
+            line = self.line(code=line_name, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#000080")
 
             line_table = h3.find_next("table")
             # pyrefly: ignore [not-iterable]
@@ -37,9 +38,9 @@ class SEAT(RailSource):
                     continue
                 name: str = tr("td")[1].string.strip().removesuffix(" Station")  # pyrefly: ignore [missing-attribute]
 
-                builder.add(self.station(codes={name}, name=name, company=company))
+                builder.add(self.station(codes=[name], name=name, company=company))
 
-            if line.name == "Cross Continental Line":
+            if line_name == "Cross Continental Line":
                 builder.connect(until="Maple St.")
                 builder.skip(until="UCWTIA", detached=True)
                 builder.connect()

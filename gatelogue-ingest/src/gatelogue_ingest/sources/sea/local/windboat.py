@@ -1,13 +1,12 @@
 from __future__ import annotations
 
+from uuid import UUID
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from gatelogue_ingest.sources.yaml2source import SeaYaml2Source, YamlLine, YamlRoute
 
 if TYPE_CHECKING:
-    import gatelogue_types as gt
-
     from gatelogue_ingest.sources.line_builder import SeaLineBuilder
 
 
@@ -18,7 +17,7 @@ class Windboat(SeaYaml2Source):
     # pyrefly: ignore [bad-override]
     def routing(
         self,
-        line_node: gt.SeaLine,
+        line_node: UUID,
         builder: SeaLineBuilder,
         line_yaml: YamlLine,
         route_yaml: YamlRoute,
@@ -28,12 +27,13 @@ class Windboat(SeaYaml2Source):
         builder.connect(**cp)
         for i in range(len(builder.station_list)):
             station = builder.station_list[i]
-            dock = next(station.docks)
+            station_name, company, = self.gd.execute_fetchone("SELECT name, company FROM SeaStopSource WHERE i = ?1", (station,), _ty=tuple[str | None, UUID])
+            dock, = self.gd.execute_fetchone("SELECT i FROM SeaDockSource WHERE stop = ?1", (station,), _ty=tuple[UUID])
             stations_left = []
-            if line_node.code == "KN" and station.name in ("Anseijima", "Triangle Archipelago"):
-                stations_left.append(self.stop(codes={"Minami-kengiguntō"}, company=line_node.company))
-            elif line_node.code == "HE" and station.name == "Tristan de Cunha":
-                stations_left.append(self.stop(codes={"Rose Island"}, company=line_node.company))
+            if line_yaml.code == "KN" and station_name in ("Anseijima", "Triangle Archipelago"):
+                stations_left.append(self.stop(codes=["Minami-kengiguntō"], company=company))
+            elif line_yaml.code == "HE" and station_name == "Tristan de Cunha":
+                stations_left.append(self.stop(codes=["Rose Island"], company=company))
             elif i - 2 >= 0:
                 stations_left.append(builder.station_list[i - 2])
             for station_left in stations_left:
@@ -41,11 +41,11 @@ class Windboat(SeaYaml2Source):
                 self.connection(line=line_node, from_=dock, to=dock_left, direction=None)
 
             stations_right = []
-            if line_node.code == "KN" and station.name == "Minami-kengiguntō":
-                stations_right.append(self.stop(codes={"Anseijima"}, company=line_node.company))
-                stations_right.append(self.stop(codes={"Triangle Archipelago"}, company=line_node.company))
-            elif line_node.code == "HE" and station.name == "Rose Island":
-                stations_right.append(self.stop(codes={"Tristan de Cunha"}, company=line_node.company))
+            if line_yaml.code == "KN" and station_name == "Minami-kengiguntō":
+                stations_right.append(self.stop(codes=["Anseijima"], company=company))
+                stations_right.append(self.stop(codes=["Triangle Archipelago"], company=company))
+            elif line_yaml.code == "HE" and station_name == "Rose Island":
+                stations_right.append(self.stop(codes=["Tristan de Cunha"], company=company))
             elif i + 2 < len(builder.station_list):
                 stations_right.append(builder.station_list[i - 2])
             for station_right in stations_right:

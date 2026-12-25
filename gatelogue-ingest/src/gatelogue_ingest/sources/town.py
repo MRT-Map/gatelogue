@@ -1,10 +1,10 @@
 from typing import Unpack
 from uuid import UUID
 
-from gatelogue_ingest.db import TownParams, TownRank, World
 import pandas as pd
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import TownParams, TownRank, World
 from gatelogue_ingest.downloader import get_csv
 from gatelogue_ingest.source import Source
 

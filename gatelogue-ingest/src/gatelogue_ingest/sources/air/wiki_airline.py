@@ -3,8 +3,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, ClassVar
 
-import gatelogue_types as gt
-
+from gatelogue_ingest.db import AirMode, AirTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import AirSource
 
@@ -33,8 +32,7 @@ class RegexWikiAirline(AirSource):
             matches: dict[str, str] = match.groupdict()
             flight_code = matches["code"]
             aircraft_name = matches.get("ac") or self.aircraft(matches)
-            aircraft = None if aircraft_name is None else gt.Aircraft(self.conn, aircraft_name)
-            mode = self.mode(matches) or (aircraft.mode if aircraft is not None else "warp plane")
+            tech_mode = self.tech_mode(matches) or (self.gd.execute_fetchone("SELECT tech_mode FROM Aircraft WHERE name = ?1", (aircraft_name,), _ty=tuple[AirTechMode])[0] if aircraft_name is not None else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE))
 
             airport1_code = matches.get("a1") or matches.get("a12")
             airport1_name = matches.get("n1")
@@ -50,7 +48,7 @@ class RegexWikiAirline(AirSource):
                 self.process_airport_gate_code(gate1_code, airport1_code)
             # pyrefly: ignore [bad-argument-type]
             airport1 = self.airport(code=airport1_code or "", names=None if airport1_name is None else {airport1_name})
-            gate1 = self.gate(code=gate1_code, airport=airport1, mode=mode, airline=airline)
+            gate1 = self.gate(code=gate1_code, airport=airport1, tech_mode=tech_mode, airline=airline)
 
             airport2_code = matches.get("a2") or matches.get("a22")
             airport2_name = matches.get("n2")
@@ -67,7 +65,7 @@ class RegexWikiAirline(AirSource):
                 self.process_airport_gate_code(gate2_code, airport2_code)
             # pyrefly: ignore [bad-argument-type]
             airport2 = self.airport(code=airport2_code or "", names=None if airport2_name is None else {airport2_name})
-            gate2 = self.gate(code=gate2_code, airport=airport2, mode=mode, airline=airline)
+            gate2 = self.gate(code=gate2_code, airport=airport2, tech_mode=tech_mode, airline=airline)
 
             self.flight(airline=airline, code=flight_code, from_=gate1, to=gate2, aircraft=aircraft_name)
             self.flight(
@@ -92,7 +90,7 @@ class RegexWikiAirline(AirSource):
                 self.process_airport_gate_code(gate3_code, airport3_code)
             # pyrefly: ignore [bad-argument-type]
             airport3 = self.airport(code=airport3_code or "", names=None if airport3_name is None else {airport3_name})
-            gate3 = self.gate(code=gate3_code, airport=airport3, mode=mode, airline=airline)
+            gate3 = self.gate(code=gate3_code, airport=airport3, tech_mode=tech_mode, airline=airline)
             self.flight(airline=airline, code=flight_code, from_=gate1, to=gate3, aircraft=aircraft_name)
             self.flight(airline=airline, code=flight_code, from_=gate3, to=gate1, aircraft=aircraft_name)
             self.flight(airline=airline, code=flight_code, from_=gate2, to=gate3, aircraft=aircraft_name)
@@ -103,7 +101,7 @@ class RegexWikiAirline(AirSource):
         return None
 
     @staticmethod
-    def mode(_matches: dict[str, str]) -> gt.AirMode | None:
+    def tech_mode(_matches: dict[str, str]) -> AirTechMode | None:
         return None
 
     @staticmethod

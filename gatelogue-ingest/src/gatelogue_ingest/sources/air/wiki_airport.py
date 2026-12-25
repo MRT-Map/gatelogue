@@ -3,12 +3,11 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, ClassVar
 
+from gatelogue_ingest.db import AirMode, AirTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import AirSource
 
 if TYPE_CHECKING:
-    import gatelogue_types as gt
-
     from gatelogue_ingest.config import Config
 
 
@@ -30,7 +29,7 @@ class RegexWikiAirport(AirSource):
 
     def build(self, config: Config):
         airport = self.airport(
-            code=self.airport_code, link=get_wiki_link(self.page_name), names={self.page_name, *self.additional_names}
+            code=self.airport_code, link=get_wiki_link(self.page_name), names=[self.page_name, *self.additional_names]
         )
         for match in re.finditer(self.regex, self.text):
             matches: dict[str, str] = match.groupdict()
@@ -40,16 +39,16 @@ class RegexWikiAirport(AirSource):
                 airline = self.airline(name=self.process_airline_name(airline_name))
             else:
                 airline = None
-            mode = self.mode(matches)
-            self.gate(code=gate_code, airport=airport, width=width, airline=airline, mode=mode)
+            tech_mode = self.tech_mode(matches)
+            self.gate(code=gate_code, airport=airport, width=width, airline=airline, tech_mode=tech_mode)
 
     @staticmethod
     def width(_matches: dict[str, str]) -> int | None:
         return None
 
     @staticmethod
-    def mode(_matches: dict[str, str]) -> gt.AirMode | None:
-        return "warp plane"
+    def tech_mode(_matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
     @staticmethod
     def process_airline_name(airline_name: str) -> str:

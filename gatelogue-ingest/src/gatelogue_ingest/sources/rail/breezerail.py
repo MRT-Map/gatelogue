@@ -27,7 +27,7 @@ class BreezeRail(RailSource):
                     continue
                 name = next(tr("td")[2].strings)
                 code = tr("td")[1].span.string
-                code = {"SP", "SPC"} if code == "SP" else {code}
+                code = ["SP", "SPC"] if code == "SP" else [code]
 
                 builder.add(self.station(codes=code, name=name, company=company))
 

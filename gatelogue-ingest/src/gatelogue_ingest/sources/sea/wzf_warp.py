@@ -1,4 +1,5 @@
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.source import SeaSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
 
@@ -17,5 +18,5 @@ class WZFWarp(SeaSource):
             code = {"PBA": "PEA"}.get(code, code)
             if code in codes:
                 continue
-            self.stop(codes={code}, company=company, world="New", coordinates=warp.coordinates)
+            self.stop(codes=[code], company=company, world=World.NEW, coordinates=warp.coordinates)
             codes.append(code)

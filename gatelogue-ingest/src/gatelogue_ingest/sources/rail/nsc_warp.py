@@ -1,6 +1,7 @@
 import re
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.source import RailSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
 
@@ -22,9 +23,9 @@ class NSCWarp(RailSource):
             if name in names:
                 continue
             self.station(
-                codes={name},
+                codes=[name],
                 company=company,
-                world="New",
+                world=World.NEW,
                 coordinates=warp.coordinates,
             )
             names.append(name)

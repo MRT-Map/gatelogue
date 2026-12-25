@@ -1,3 +1,4 @@
+from gatelogue_ingest.db import World
 import difflib
 import re
 
@@ -41,7 +42,7 @@ class SeabeastBuses(BusSource):
             for n in (match.group("origin"), *match.group("dests").split(",")):
                 name = n.strip()
                 stop_names.setdefault(line_code, []).append(name)
-                builder.add(self.stop(codes={name}, name=name, company=company))
+                builder.add(self.stop(codes=[name], name=name, company=company))
 
             builder.connect()
 
@@ -68,5 +69,5 @@ class SeabeastBuses(BusSource):
             if name in names or name is None:
                 continue
 
-            self.stop(codes={name}, company=company, world="New", coordinates=warp.coordinates)
+            self.stop(codes=[name], company=company, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

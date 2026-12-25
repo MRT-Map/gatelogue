@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from uuid import UUID
 import difflib
 import re
 from concurrent.futures import Future, ThreadPoolExecutor
@@ -9,8 +10,8 @@ from typing import TYPE_CHECKING, Literal, cast
 import msgspec
 import rich
 
-from gatelogue_ingest.db import DB
-from gatelogue_ingest.logging import ERROR, INFO1, INFO2, RESULT, report, track
+from gatelogue_ingest.db import DB, AirTechMode, Technology, AirMode
+from gatelogue_ingest.logging import ERROR, INFO1, INFO2, RESULT, track
 from gatelogue_ingest.sources.dynmap_markers import DynmapMarkers
 from gatelogue_ingest.sources.warp_api import WarpAPI
 
@@ -32,22 +33,38 @@ class GatelogueData:
         self._prepare_aircraft()
         self._build_sources(sources)
 
-        prev_length: int | None = None
+        self._prepare_merging_table()
+        self._merge_airports_with_unknown_code()
+
+        prev_no_groups, = self.gd.execute_fetchone('SELECT count(distinct "to") FROM Merging', _ty=tuple[int])
         for pass_ in range(1, 10):
-            self._merge_airports_with_unknown_code(pass_)
             self._merge_equivalent_nodes(pass_)
             self._merge_gates_without_code()
 
-            if len(self.gd) == prev_length:
+            no_groups, = self.gd.execute_fetchone('SELECT count(distinct "to") FROM Merging', _ty=tuple[int])
+            if no_groups == prev_no_groups:
                 break
-            prev_length = len(self.gd)
+            prev_no_groups = no_groups
 
         self._dedup_airport_names()
         self._update_gate_mode()
         self._delete_empty_gates()
         self._proximity()
         self._shared_facility()
-        self.gd.conn.execute("VACUUM")
+
+    def _prepare_aircraft(self):
+        class Yaml(msgspec.Struct):
+            name: str
+            manu: str
+            w: int
+            h: int
+            l: int  # noqa: E741
+            tech_mode: AirTechMode = AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+
+        with (Path(__file__).parent / "sources" / "air" / "aircraft.yaml").open() as f:
+            file = msgspec.yaml.decode(f.read(), type=list[Yaml])
+
+        self.gd.executemany("INSERT INTO Aircraft (name, manufacturer, width, height, length, tech_mode) VALUES ($name, $manufacturer, $width, $height, $length, $tech_mode)", file)
 
     def _build_sources(self, sources: Iterable[type[Source]]):
         with ThreadPoolExecutor(max_workers=self.config.max_workers) as executor:
@@ -62,24 +79,43 @@ class GatelogueData:
             source.build(self.config)
             source.report()
 
-    def _prepare_aircraft(self):
-        class Yaml(msgspec.Struct):
-            name: str
-            manu: str
-            w: int
-            h: int
-            l: int  # noqa: E741
-            mode: gt.AirMode = "warp plane"
+    def _prepare_merging_table(self):
+        self.gd.execute('INSERT INTO Merging (i, "to") SELECT i, i FROM NodeSource')
 
-        with (Path(__file__).parent / "sources" / "air" / "aircraft.yaml").open() as f:
-            file = msgspec.yaml.decode(f.read(), type=list[Yaml])
+    def _update_group(self, i: UUID, to: UUID):
+        self.gd.execute('UPDATE Merging SET "to" = ?1 WHERE i = ?2 OR "to" = ?2', (to, i))
 
-        self.gd.executemany("INSERT INTO Aircraft (name, manufacturer, width, height, length, tech_mode) VALUES ($name, $manufacturer, $width, $height, $length, $tech_mode)", file)
+    def _merge_airports_with_unknown_code(self):
+        name2i = dict(
+            self.gd.execute_fetchall(
+                "SELECT unnest(names), AirAirport.i FROM AirAirport INNER JOIN Merging on AirAirport.i = Merging.\"to\" WHERE code != ''", _ty=tuple[str, UUID]
+            )
+        )
+
+        for i, names in track(
+                self.gd.execute_fetchall("SELECT i, names FROM AirAirport INNER JOIN Merging on AirAirport.i = Merging.\"to\" WHERE code == ''", _ty=tuple[UUID, list[str]]),
+                INFO2,
+                description=f"Merging airports",
+        ):
+            best_name = next(
+                iter(difflib.get_close_matches(next(iter(names)), name2i.keys(), 1, 0.0)),
+                None,
+            )
+            if best_name is None:
+                rich.print(ERROR + f"AirAirport of name(s) {names} cannot find code")
+                continue
+            equiv = name2i[best_name]
+            equiv_code, equiv_names = self.gd.execute_fetchone("SELECT code, names FROM AirAirportSource WHERE i = ?1", (equiv,), _ty=tuple[str, list[str]])
+            rich.print(
+                RESULT + f"AirAirport of name(s) {names} found code `{equiv_code}` with similar name(s) {equiv_names}"
+            )
+            self._update_group(i, equiv)
+
 
     def _merge_equivalent_nodes(self, pass_: int):
         merged: set[int] = set()
         for n in track(
-            self.gd.nodes(), INFO2, description=f"Merging equivalent nodes (pass {pass_})", total=len(self.gd)
+            self.gd.execute_fetchall("SELECT i FROM NodeSource", _ty=tuple[]), INFO2, description=f"Merging equivalent nodes (pass {pass_})",
         ):
             if n.i in merged:
                 continue
@@ -89,37 +125,6 @@ class GatelogueData:
                 merged.add(equiv.i)
                 if (also_merged := n.merge(equiv, warn_fn=lambda msg: rich.print(ERROR + msg))) is not None:
                     merged |= also_merged
-
-    def _merge_airports_with_unknown_code(self, pass_: int):
-        name2i = dict(
-            self.gd.conn.execute(
-                "SELECT name, AirAirport.i FROM AirAirport "
-                "INNER JOIN AirAirportNames on AirAirport.i = AirAirportNames.i "
-                "WHERE code != ''"
-            ).fetchall()
-        )
-
-        for n in track(
-            (
-                gt.AirAirport(self.gd.conn, i)
-                for (i,) in self.gd.conn.execute("SELECT i FROM AirAirport WHERE code == ''")
-            ),
-            INFO2,
-            description=f"Merging airports (pass {pass_})",
-        ):
-            best_name = next(
-                iter(difflib.get_close_matches(next(iter(n.names)), name2i.keys(), 1, 0.0)),
-                None,
-            )
-            if best_name is None:
-                rich.print(ERROR + f"AirAirport of name(s) {n.names} cannot find code")
-                continue
-            equiv = gt.AirAirport(self.gd.conn, name2i[best_name])
-            rich.print(
-                RESULT + f"AirAirport of name(s) {n.names} found code `{equiv.code}` with similar name(s) {equiv.names}"
-            )
-            n.code = equiv.code
-            equiv.merge(n, warn_fn=lambda msg: rich.print(ERROR + msg))
 
     def _dedup_airport_names(self):
         for n in track(self.gd.nodes(gt.AirAirport), INFO2, description="Deduplicating AirAirport `name` field"):

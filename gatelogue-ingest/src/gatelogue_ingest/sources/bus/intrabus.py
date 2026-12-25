@@ -3,6 +3,7 @@ import bs4
 from gatelogue_ingest.config import Config
 from gatelogue_ingest.downloader import get_wiki_html, get_wiki_link
 from gatelogue_ingest.source import BusSource
+from gatelogue_ingest.sources.line_builder import OneWay
 
 
 class IntraBus(BusSource):
@@ -32,19 +33,19 @@ class IntraBus(BusSource):
                     name: str = next(name_tag.strings)
                     if (more := li.find("i")) is not None:
                         name += " " + more.string.strip()  # pyrefly: ignore [missing-attribute]
-                    builder.add(self.stop(codes={name}, name=name, company=company))
+                    builder.add(self.stop(codes=[name], name=name, company=company))
 
                 if len(builder.station_list) == 0:
                     continue
                 if line_code in ("313", "425"):
-                    builder.connect_circle(one_way={"*": "forwards"})
+                    builder.connect_circle(one_way={"*": OneWay.FORWARDS})
                 elif line_code == "419":
                     builder.connect(
                         one_way={
-                            "Shenghua International Airport Terminal 1": "forwards",
-                            "Shenghua International Airport Terminal 2": "forwards",
+                            "Shenghua International Airport Terminal 1": OneWay.FORWARDS,
+                            "Shenghua International Airport Terminal 2": OneWay.FORWARDS,
                         }
                     )
-                    builder.connect_to("Shenghua Michigan Avenue", one_way="forwards")
+                    builder.connect_to("Shenghua Michigan Avenue", one_way=OneWay.FORWARDS)
                 else:
                     builder.connect()

@@ -1,6 +1,7 @@
 import bs4
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import SeaMode, SeaTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_html, get_wiki_link
 from gatelogue_ingest.source import SeaSource
 
@@ -24,7 +25,7 @@ class IntraSail(SeaSource):
             line_name = line_name.strip()
 
             line_colour = "#C74EBD" if line_code.endswith("X") else "#3AB3DA" if line_code[-1].isdigit() else "#B02E26"
-            line = self.line(code=line_code, name=line_name, company=company, mode="warp ferry", colour=line_colour)
+            line = self.line(code=line_code, name=line_name, company=company, tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY), colour=line_colour)
             cursor: bs4.Tag = (
                 cursor.next_sibling.next_sibling.next_sibling.next_sibling  # pyrefly: ignore [missing-attribute]
             )
@@ -40,7 +41,7 @@ class IntraSail(SeaSource):
                     continue
                 name = " ".join(big2.stripped_strings)
 
-                builder.add(self.stop(codes={name}, name=name, company=company))
+                builder.add(self.stop(codes=[name], name=name, company=company))
 
             builder.connect()
 

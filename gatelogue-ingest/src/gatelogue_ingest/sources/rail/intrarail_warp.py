@@ -45,5 +45,5 @@ class IntraRailWarp(RailSource):
                 }.get(name, name)
             if name in names:
                 continue
-            self.station(codes={name}, company=company, name=name, world="New", coordinates=warp.coordinates)
+            self.station(codes=[name], company=company, name=name, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

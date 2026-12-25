@@ -1,4 +1,5 @@
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.source import RailSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
 
@@ -26,20 +27,20 @@ class NFLRWarp(RailSource):
             if code == "dne" and warp.name.split("-")[2].lower() == "r5a":
                 code = "dnw"
             code = {
-                "n104": {"n104", "n203", "n300"},
-                "n203": {"n104", "n203", "n300"},
-                "n300": {"n104", "n203", "n300"},
-                "hzc": {"hzc", "n213"},
-                "n213": {"hzc", "n213"},
-                "frg": {"frg", "n214"},
-                "n214": {"frg", "n214"},
-            }.get(code, {code})
+                "n104": ["n104", "n203", "n300"],
+                "n203": ["n104", "n203", "n300"],
+                "n300": ["n104", "n203", "n300"],
+                "hzc": ["hzc", "n213"],
+                "n213": ["hzc", "n213"],
+                "frg": ["frg", "n214"],
+                "n214": ["frg", "n214"],
+            }.get(code, [code])
             if code in codes:
                 continue
             self.station(
                 codes=code,
                 company=company,
-                world="New",
+                world=World.NEW,
                 coordinates=warp.coordinates,
                 name=None
                 if warp.welcome_message.startswith("Welcome")

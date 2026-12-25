@@ -2,6 +2,7 @@ import difflib
 import re
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.downloader import get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import RailSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -27,7 +28,7 @@ class SeabeastRail(RailSource):
         ):
             name = match.group(1)
             station_names.append(name)
-            builder.add(self.station(codes={name}, name=name, company=company))
+            builder.add(self.station(codes=[name], name=name, company=company))
 
         builder.connect()
 
@@ -46,5 +47,5 @@ class SeabeastRail(RailSource):
             if name in names:
                 continue
 
-            self.station(codes={name}, company=company, world="New", coordinates=warp.coordinates)
+            self.station(codes=[name], company=company, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

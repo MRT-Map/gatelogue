@@ -30,6 +30,6 @@ class RedTrain(RailSource):
                     continue
                 name = " ".join(tr("td")[2].strings).strip().removesuffix(" £")
                 code = next(tr("td")[1].strings)
-                builder.add(self.station(codes={code}, name=name, company=company))
+                builder.add(self.station(codes=[code], name=name, company=company))
 
             builder.connect()

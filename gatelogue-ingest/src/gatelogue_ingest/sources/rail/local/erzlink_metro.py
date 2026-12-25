@@ -2,12 +2,11 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from gatelogue_ingest.sources.yaml2source import RailYaml2Source, YamlLine, YamlRoute
 
 if TYPE_CHECKING:
-    import gatelogue_types as gt
-
     from gatelogue_ingest.sources.line_builder import RailLineBuilder
 
 
@@ -18,17 +17,17 @@ class ErzLinkMetro(RailYaml2Source):
     # pyrefly: ignore [bad-override]
     def routing(
         self,
-        line_node: gt.RailLine,
+        line_node: UUID,
         builder: RailLineBuilder,
         line_yaml: YamlLine,
         route_yaml: YamlRoute,
         cp: RailYaml2Source._ConnectParams,
     ):
-        if line_node.code == "6":
+        if line_yaml.code == "6":
             builder.connect(until="Riverdane", **cp)
             builder.skip(until="Crowood", detached=True)
             builder.connect(**cp)
-        elif line_node.code == "6 Express":
+        elif line_yaml.code == "6 Express":
             builder.connect(until="Essex Central", **cp)
             builder.skip(until="New Erzville", detached=True)
             builder.connect(**cp)

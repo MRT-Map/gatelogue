@@ -1,6 +1,7 @@
 import re
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.source import SeaSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
 
@@ -47,5 +48,5 @@ class IntraSailWarp(SeaSource):
             if name in names:
                 continue
 
-            self.stop(codes={name}, company=company, name=name, world="New", coordinates=warp.coordinates)
+            self.stop(codes=[name], company=company, name=name, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

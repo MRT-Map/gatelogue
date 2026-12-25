@@ -1,13 +1,12 @@
 from __future__ import annotations
 
+from uuid import UUID
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from gatelogue_ingest.sources.yaml2source import SeaYaml2Source, YamlLine, YamlRoute
 
 if TYPE_CHECKING:
-    import gatelogue_types as gt
-
     from gatelogue_ingest.sources.line_builder import SeaLineBuilder
 
 
@@ -18,7 +17,7 @@ class ErzLinkFerry(SeaYaml2Source):
     # pyrefly: ignore [bad-override]
     def routing(
         self,
-        line_node: gt.SeaLine,
+        line_node: UUID,
         builder: SeaLineBuilder,
         line_yaml: YamlLine,
         route_yaml: YamlRoute,

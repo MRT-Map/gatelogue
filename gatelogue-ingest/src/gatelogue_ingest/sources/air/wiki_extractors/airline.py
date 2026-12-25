@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 import pandas as pd
 import wikitextparser as wtp
 
+from gatelogue_ingest.db import AirMode, AirTechMode, Technology
 from gatelogue_ingest.downloader import (
     get_csv,
     get_wiki_html,
@@ -20,7 +21,6 @@ from gatelogue_ingest.sources.air.wiki_airline import RegexWikiAirline
 
 if TYPE_CHECKING:
     import bs4
-    import gatelogue_types as gt
 
     from gatelogue_ingest.config import Config
 
@@ -381,8 +381,8 @@ class Tennoji(RegexWikiAirline):
         return name
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> str | None:
-        return "helicopter" if matches["code"].startswith("H") else "warp plane"
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
 
 
 @AIRLINE_SOURCES.append
@@ -398,8 +398,8 @@ class Yousoro(RegexWikiAirline):
         return matches["ac1"] + " " + matches["ac2"]
 
     @staticmethod
-    def mode(_matches: dict[str, str]) -> gt.AirMode | None:
-        return "seaplane"
+    def tech_mode(_matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE)
 
 
 @AIRLINE_SOURCES.append
@@ -417,13 +417,13 @@ class RainerAirways(RegexWikiAirline):
     )
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         return (
-            "seaplane"
+            AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE)
             if matches["code"].startswith("S")
-            else "helicopter"
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
             if matches["code"].startswith("H")
-            else "warp plane"
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
         )
 
 
@@ -605,8 +605,8 @@ class RodBla(RegexWikiAirline):
     regex = re.compile(r"\|RB(?P<code>.*?)\n\|Active\n\|(?P<a1>.*?)-(?P<a2>.*?)\n\|(?P<ac>.*?)\n")
 
     @staticmethod
-    def mode(_matches: dict[str, str]) -> gt.AirMode | None:
-        return "helicopter"
+    def tech_mode(_matches: dict[str, str]) -> AirTechMode | None:
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
 
 
 @AIRLINE_SOURCES.append
@@ -616,12 +616,12 @@ class MylesHeli(RegexWikiAirline):
     regex = re.compile(r"{{mylesh\|MY(?P<code>.*?)\|t\|(?P<a1>.*?)\|.*?\|.*?\|(?P<a2>.*?)\|.*?\|.*?}}")
 
     @staticmethod
-    def mode(matches: dict[str, str]) -> gt.AirMode | None:
+    def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         if matches["a1"] == "GSA":
             matches["a1"] = "GSAH"
         if matches["a2"] == "GSA":
             matches["a2"] = "GSAH"
-        return "helicopter"
+        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
 
 
 @AIRLINE_SOURCES.append
@@ -661,7 +661,7 @@ class SouthWeast(AirSource):
                 flight_code2=flight_code,
                 airport1_name=airport1_name,
                 airport2_name=airport2_name,
-                mode="helicopter" if flight_code.startswith("H") else "warp plane",
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if flight_code.startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
             )
 
 
@@ -694,7 +694,7 @@ class UtopiAir(AirSource):
                     flight_code2=flight_code,
                     airport1_name=airport1_name,
                     airport2_name=airport2_name,
-                    mode="seaplane" if int(flight_code) >= 500 else "warp plane",
+                    tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE) if int(flight_code) >= 500 else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
                 )
 
 
@@ -780,7 +780,7 @@ class Caelus(AirSource):
                 flight_code2=code2,
                 airport1_name=n1,
                 airport2_name=n2,
-                mode="helicopter",
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER),
             )
 
 

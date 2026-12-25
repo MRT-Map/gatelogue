@@ -2,6 +2,7 @@ import difflib
 import re
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.downloader import get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import BusSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -38,7 +39,7 @@ class CCC(BusSource):
                 continue
 
             name = ln.removeprefix("* ")
-            stop = self.stop(codes={name}, name=name, company=company)
+            stop = self.stop(codes=[name], name=name, company=company)
             stops.append(stop)
             stop_names.append(name)
 
@@ -60,5 +61,5 @@ class CCC(BusSource):
             if name in names:
                 continue
 
-            self.stop(codes={name}, company=company, world="New", coordinates=warp.coordinates)
+            self.stop(codes=[name], company=company, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

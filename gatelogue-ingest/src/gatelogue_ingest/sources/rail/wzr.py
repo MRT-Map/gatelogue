@@ -3,6 +3,7 @@ import re
 import bs4
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import RailMode, RailTechMode, Technology
 from gatelogue_ingest.downloader import get_wiki_html, get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import RailSource
 
@@ -29,7 +30,7 @@ class WZR(RailSource):
                 continue
             line_name = result.group("name") or result.group("name2")
             line_code = result.group("code") or line_name
-            line = self.line(code=line_code, name=line_name, company=company, mode="warp", colour="#aa0000")
+            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#aa0000")
 
             builder = self.builder(line)
             for tr in table.find_all("tr"):
@@ -39,7 +40,7 @@ class WZR(RailSource):
                     continue
                 code: str = tr("td")[0].string  # pyrefly: ignore [bad-assignment]
                 name = "".join(tr("td")[1].strings).strip().rstrip("*")
-                builder.add(self.station(codes={code}, name=name, company=company))
+                builder.add(self.station(codes=[code], name=name, company=company))
 
             builder.connect()
 
@@ -48,7 +49,7 @@ class WZR(RailSource):
             ("10", "Centrale Line"),
         ):
             wiki = get_wiki_text(line_name, config)
-            line = self.line(code=line_code, name=line_name, company=company, mode="warp", colour="#aa0000")
+            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#aa0000")
 
             builder = self.builder(line)
             for result in re.finditer(
@@ -59,7 +60,7 @@ class WZR(RailSource):
             ):
                 code = result.group("code").upper()
                 name = (result.group("name1") or result.group("name2")).strip()
-                builder.add(self.station(codes={code}, name=name, company=company))
+                builder.add(self.station(codes=[code], name=name, company=company))
 
             builder.connect()
 
@@ -69,7 +70,7 @@ class WZR(RailSource):
             ("8", "Ismael Line"),
         ):
             wiki = get_wiki_text(line_name, config)
-            line = self.line(code=line_code, name=line_name, company=company, mode="warp", colour="#aa0000")
+            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour="#aa0000")
 
             builder = self.builder(line)
             for result in re.finditer(
@@ -77,6 +78,6 @@ class WZR(RailSource):
             ):
                 code = result.group("code").upper()
                 name = result.group("name").strip()
-                builder.add(self.station(codes={code}, name=name, company=company))
+                builder.add(self.station(codes=[code], name=name, company=company))
 
             builder.connect()

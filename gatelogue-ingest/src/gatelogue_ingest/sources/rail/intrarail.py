@@ -39,7 +39,7 @@ class IntraRail(RailSource):
                 else "#888"
             )
 
-            line = self.line(company=company, code=line_code, name=line_name, mode="warp", colour=line_colour)
+            line = self.line(company=company, code=line_code, name=line_name, mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour=line_colour)
 
             builder = self.builder(line)
             for big in h4.find_next("p").find_all("big", recursive=False):  # pyrefly: ignore [missing-attribute]
@@ -48,7 +48,7 @@ class IntraRail(RailSource):
                 name = " ".join(big2.stripped_strings)
                 name = {"Plage Rouge Seki City": "Plage Rouge-Seki City"}.get(name, name)
 
-                builder.add(self.station(company=company, codes={name}, name=name))
+                builder.add(self.station(company=company, codes=[name], name=name))
 
             if line_code == "2X":
                 builder2 = builder.copy()

@@ -5,6 +5,7 @@ from typing import NamedTuple
 import pandas as pd
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import RailMode, RailTechMode, Technology
 from gatelogue_ingest.downloader import get_csv, get_wiki_link
 from gatelogue_ingest.source import RailSource
 
@@ -55,16 +56,16 @@ class NFLR(RailSource):
             w_stations = []
             for route, code, name in d:
                 code = {  # noqa: PLW2901
-                    "n104": {"n104", "n203", "n300"},
-                    "n203": {"n104", "n203", "n300"},
-                    "n300": {"n104", "n203", "n300"},
-                    "n105": {"n105", "n202"},
-                    "n202": {"n105", "n202"},
-                    "hzc": {"hzc", "n213"},
-                    "n213": {"hzc", "n213"},
-                    "frg": {"frg", "n214"},
-                    "n214": {"frg", "n214"},
-                }.get(code, {code})
+                    "n104": ["n104", "n203", "n300"],
+                    "n203": ["n104", "n203", "n300"],
+                    "n300": ["n104", "n203", "n300"],
+                    "n105": ["n105", "n202"],
+                    "n202": ["n105", "n202"],
+                    "hzc": ["hzc", "n213"],
+                    "n213": ["hzc", "n213"],
+                    "frg": ["frg", "n214"],
+                    "n214": ["frg", "n214"],
+                }.get(code, [code])
                 station = None
                 if "R" in route:
                     station = station or self.station(codes=code, company=company, name=name)
@@ -77,7 +78,7 @@ class NFLR(RailSource):
                 code=line_name,
                 name=line_name,
                 company=company,
-                mode="warp",
+                tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
                 colour=line_colour,
             )
             r_builder = self.builder(r_line)
@@ -154,7 +155,7 @@ class NFLR(RailSource):
                     code=line_name,
                     name=line_name,
                     company=company,
-                    mode="warp",
+                    tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
                     colour=line_colour,
                 )
                 w_builder = self.builder(w_line)

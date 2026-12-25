@@ -18,6 +18,7 @@ from gatelogue_ingest.db import (
     BusLineParams,
     BusStopParams,
     NodeLocationParams,
+    NodeType,
     RailCompanyParams,
     RailConnectionParams,
     RailLineParams,
@@ -29,7 +30,7 @@ from gatelogue_ingest.db import (
     SeaLineParams,
     SeaStopParams,
 )
-from gatelogue_ingest.logging import ERROR, INFO1, report
+from gatelogue_ingest.logging import ERROR, INFO1
 from gatelogue_ingest.sources.air import hardcode
 
 if TYPE_CHECKING:
@@ -40,15 +41,13 @@ if TYPE_CHECKING:
     )
 
 if TYPE_CHECKING:
-    import sqlite3
-
     from gatelogue_ingest.config import Config
 
 
 class Source:
     name: ClassVar[str]
     priority: ClassVar[int] = -1
-    report_ignore: tuple[type[gt.Node], ...] = ()
+    report_ignore: tuple[NodeType, ...] = ()
     gd: DB
 
     def __init__(self, config: Config, gd: DB):
@@ -64,19 +63,15 @@ class Source:
         raise NotImplementedError
 
     def report(self):
-        nodes = [
-            gt.Node.auto_type(self.gd, i)
-            for i, ty in self.gd.execute(
-                "SELECT Node.i, type FROM NodeSource LEFT JOIN Node on Node.i = NodeSource.i WHERE source = :priority",
-                dict(priority=self.priority),
-            ).fetchall()
-        ]
+        nodes = self.gd.execute_fetchall("SELECT i, type FROM AllNodeSources WHERE src = ?1", (self.priority,), _ty=tuple[UUID, NodeType])
 
         if len(nodes) == 0:
             rich.print(ERROR + f"{self.name} yielded no results")
 
-        for node in nodes:
-            report(node, prefix=self.name, ignore=self.report_ignore)
+        # for i, ty in nodes:
+        #     if ty in self.report_ignore:
+        #         continue
+        #     report(self.gd, i, ty, prefix=self.name)
 
     def node(self) -> UUID:
         return self.gd.execute_fetchone("INSERT INTO NodeSource (src) VALUES ($src) RETURNING i", dict(src=self.priority))[0]
@@ -227,14 +222,14 @@ class BusSource(Source):
 
 
 class SeaSource(Source):
-    def company(self, **kwargs: Unpack[BusCompanyParams]) -> UUID:
+    def company(self, **kwargs: Unpack[SeaCompanyParams]) -> UUID:
         kwargs.setdefault("link", None)
         kwargs.setdefault("colour", None)
 
         self.gd.execute('INSERT INTO SeaCompanySource (i, src, name, link, colour) VALUES ($i, $src, $name, $link, $colour)', dict(i=(i := self.node()), src=self.priority, **kwargs))
         return i
 
-    def line(self, **kwargs: Unpack[BusLineParams]) -> UUID:
+    def line(self, **kwargs: Unpack[SeaLineParams]) -> UUID:
         kwargs.setdefault("name", None)
         kwargs.setdefault("colour", None)
         kwargs.setdefault("tech_mode", None)
@@ -243,7 +238,7 @@ class SeaSource(Source):
         self.gd.execute('INSERT INTO SeaLineSource (i, src, company, code, name, colour, tech_mode, local) VALUES ($i, $src, $company, $code, $name, $colour, $tech_mode, $local)', dict(i=(i := self.node()), src=self.priority, **kwargs))
         return i
 
-    def stop(self, **kwargs: Unpack[BusStopParams]) -> UUID:
+    def stop(self, **kwargs: Unpack[SeaStopParams]) -> UUID:
         kwargs["codes"] = list(set(kwargs.get("codes", [])))
         kwargs.setdefault("name", None)
         kwargs["tech_modes"] = list(set(kwargs.get("tech_modes", [])))
@@ -251,14 +246,14 @@ class SeaSource(Source):
         self.gd.execute('INSERT INTO SeaStopSource (i, src, company, codes, name, tech_modes) VALUES ($i, $src, $company, $codes, $name, $tech_modes)', dict(i=(i := self.node()), src=self.priority, **kwargs))
         return i
 
-    def dock(self, **kwargs: Unpack[BusBerthParams]) -> UUID:
+    def dock(self, **kwargs: Unpack[SeaDockParams]) -> UUID:
         kwargs.setdefault("code", None)
         kwargs.setdefault("tech_mode", None)
 
         self.gd.execute('INSERT INTO SeaDockSource (i, src, stop, code, tech_mode) VALUES ($i, $src, $stop, $code, $tech_mode)', dict(i=(i := self.node()), src=self.priority, **kwargs))
         return i
 
-    def connection(self, **kwargs: Unpack[BusConnectionParams]) -> UUID:
+    def connection(self, **kwargs: Unpack[SeaConnectionParams]) -> UUID:
         kwargs.setdefault("direction", None)
         kwargs.setdefault("duration", None)
 

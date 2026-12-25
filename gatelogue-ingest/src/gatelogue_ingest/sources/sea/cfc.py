@@ -1,6 +1,7 @@
 import difflib
 
 from gatelogue_ingest.config import Config
+from gatelogue_ingest.db import World
 from gatelogue_ingest.downloader import get_wiki_link, get_wiki_text
 from gatelogue_ingest.source import SeaSource
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -29,7 +30,7 @@ class CFC(SeaSource):
             for stn in line_stations.split("--"):
                 name = stn.strip(" '")
                 stop_names.append(name)
-                builder.add(self.stop(codes={name}, name=name, company=company))
+                builder.add(self.stop(codes=[name], name=name, company=company))
 
             builder.connect()
 
@@ -53,5 +54,5 @@ class CFC(SeaSource):
             if name in names:
                 continue
 
-            self.stop(codes={name}, company=company, world="New", coordinates=warp.coordinates)
+            self.stop(codes=[name], company=company, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

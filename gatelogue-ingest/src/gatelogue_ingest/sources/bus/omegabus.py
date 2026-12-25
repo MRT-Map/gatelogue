@@ -26,6 +26,6 @@ class IntraBusOmegaBus(BusSource):
                 if span.find("s") is not None:
                     continue
                 name: str = span.string  # pyrefly: ignore [bad-assignment]
-                builder.add(self.stop(codes={name}, name=name, company=company))
+                builder.add(self.stop(codes=[name], name=name, company=company))
 
             builder.connect()

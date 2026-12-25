@@ -38,7 +38,7 @@ class IntraBusWarp(BusSource):
             if name in names:
                 continue
             self.stop(
-                codes={name},
+                codes=[name],
                 company=company,
                 world=warp.world,
                 coordinates=warp.coordinates,

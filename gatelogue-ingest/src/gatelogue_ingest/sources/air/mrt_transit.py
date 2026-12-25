@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from gatelogue_ingest.db import AirTechMode, Technology, AirMode
+from uuid import UUID
 import re
 from typing import TYPE_CHECKING
 
@@ -10,8 +12,6 @@ from gatelogue_ingest.logging import INFO3, track
 from gatelogue_ingest.source import AirSource
 
 if TYPE_CHECKING:
-    import gatelogue_types as gt
-
     from gatelogue_ingest.config import Config
 
 
@@ -36,7 +36,7 @@ class MRTTransit(AirSource):
             inplace=True,
         )
         df1.drop(df1.tail(66).index, inplace=True)
-        df1["Mode"] = "seaplane"
+        df1["Mode"] = AirMode.SEAPLANE
 
         df2 = get_csv(
             "https://docs.google.com/spreadsheets/d/1wzvmXHQZ7ee7roIvIrJhkP6oCegnB8-nefWpd8ckqps/export?format=csv&gid=1714326420",
@@ -44,7 +44,7 @@ class MRTTransit(AirSource):
             config,
             header=0,
         )
-        df2["Mode"] = "helicopter"
+        df2["Mode"] = AirMode.HELICOPTER
         df2.rename(columns={"Airport Name": "Name"}, inplace=True)
         df2.drop(df2.tail(4).index, inplace=True)
 
@@ -54,7 +54,7 @@ class MRTTransit(AirSource):
             config,
             header=1,
         )
-        df3["Mode"] = "warp plane"
+        df3["Mode"] = AirMode.PLANE
         df3.rename(
             columns={
                 "Unnamed: 0": "Name",
@@ -73,27 +73,29 @@ class MRTTransit(AirSource):
             if airline_name in ("Name", "Code", "World", "Operator", "Owner", "Mode"):
                 continue
             airline = self.airline(name=airline_name)
-            code2dest: dict[str, list[gt.AirAirport]] = {}
+            code2dest: dict[str, list[UUID]] = {}
 
             for airport_name, airport_code, airport_world, mode, flights in zip(
                 self.df["Name"], self.df["Code"], self.df["World"], self.df["Mode"], self.df[airline_name], strict=False
             ):
                 if airport_code == "" or pd.isna(flights):
                     continue
-                airport = self.airport(code=airport_code, modes={mode})
 
-                if pd.notna(airport_name):
-                    if (matches := re.search(r"(.*?) \((.*?)\)", str(airport_name))) is not None:
-                        names = {matches.group(2) + " " + matches.group(1), airport_name}
-                    else:
-                        names = {airport_name}
-                    if airport_code == "CWI":
-                        names.update({"UCWT International Airport", "UCWTIA"})
-                    airport.names = names
-                if pd.notna(airport_world):
-                    airport.world = airport_world
+                if not pd.notna(airport_name):
+                    names = set()
+                elif (matches := re.search(r"(.*?) \((.*?)\)", str(airport_name))) is not None:
+                    names = {matches.group(2) + " " + matches.group(1), airport_name}
+                else:
+                    names = {airport_name}
+                if airport_code == "CWI":
+                    names.update({"UCWT International Airport", "UCWTIA"})
 
-                if mode == "helicopter":
+                world = airport_world if pd.notna(airport_world) else None
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=mode)
+
+                airport = self.airport(code=airport_code, tech_modes=[tech_mode], names=list(names), world=world)
+
+                if mode == AirMode.HELICOPTER:
                     continue
 
                 for flight_code in str(flights).split(", "):
@@ -101,14 +103,14 @@ class MRTTransit(AirSource):
                         code=None,
                         airport=airport,
                         airline=airline,
-                        mode=mode,
+                        tech_mode=tech_mode,
                     )
                     for other_airport in code2dest.setdefault(flight_code, []):
                         other_gate = self.gate(
                             code=None,
                             airport=other_airport,
                             airline=airline,
-                            mode=mode,
+                            tech_mode=tech_mode,
                         )
                         self.flight(airline=airline, code=flight_code, from_=gate, to=other_gate)
                         self.flight(airline=airline, code=flight_code, from_=other_gate, to=gate)

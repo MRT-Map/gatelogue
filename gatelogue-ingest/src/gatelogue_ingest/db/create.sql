@@ -17,6 +17,14 @@ CREATE TABLE Source
 CREATE TYPE World AS ENUM ('New', 'Old', 'Space');
 CREATE TYPE Technology AS ENUM ('Warp', 'Minecart', 'TrainCarts', 'Vehicles', 'TrainCarts-Warp');
 
+CREATE TYPE NodeType AS ENUM (
+    'AirAirline', 'AirAirport', 'AirGate', 'AirFlight',
+    'BusCompany', 'BusLine', 'BusStop', 'BusBerth', 'BusConnection',
+    'SeaCompany', 'SeaLine', 'SeaStop', 'SeaDock', 'SeaConnection',
+    'RailCompany', 'RailLine', 'RailStation', 'RailPlatform', 'RailConnection',
+    'SpawnWarp', 'Town'
+    );
+
 CREATE TABLE Node
 (
     i UUID NOT NULL PRIMARY KEY
@@ -27,6 +35,132 @@ CREATE TABLE NodeSource
     src UTINYINT NOT NULL REFERENCES Source (priority),
     PRIMARY KEY (i, src)
 );
+CREATE VIEW AllNodes AS
+SELECT i, 'AirAirline'::NodeType AS Node
+FROM AirAirline
+UNION ALL
+SELECT i, 'AirAirport'::NodeType
+FROM AirAirport
+UNION ALL
+SELECT i, 'AirGate'::NodeType
+FROM AirGate
+UNION ALL
+SELECT i, 'AirFlight'::NodeType
+FROM AirFlight
+UNION ALL
+SELECT i, 'BusCompany'::NodeType
+FROM BusCompany
+UNION ALL
+SELECT i, 'BusLine'::NodeType
+FROM BusLine
+UNION ALL
+SELECT i, 'BusStop'::NodeType
+FROM BusStop
+UNION ALL
+SELECT i, 'BusBerth'::NodeType
+FROM BusBerth
+UNION ALL
+SELECT i, 'BusConnection'::NodeType
+FROM BusConnection
+UNION ALL
+SELECT i, 'SeaCompany'::NodeType
+FROM SeaCompany
+UNION ALL
+SELECT i, 'SeaLine'::NodeType
+FROM SeaLine
+UNION ALL
+SELECT i, 'SeaStop'::NodeType
+FROM SeaStop
+UNION ALL
+SELECT i, 'SeaDock'::NodeType
+FROM SeaDock
+UNION ALL
+SELECT i, 'SeaConnection'::NodeType
+FROM SeaConnection
+UNION ALL
+SELECT i, 'RailCompany'::NodeType
+FROM RailCompany
+UNION ALL
+SELECT i, 'RailLine'::NodeType
+FROM RailLine
+UNION ALL
+SELECT i, 'RailStation'::NodeType
+FROM RailStation
+UNION ALL
+SELECT i, 'RailPlatform'::NodeType
+FROM RailPlatform
+UNION ALL
+SELECT i, 'RailConnection'::NodeType
+FROM RailConnection
+UNION ALL
+SELECT i, 'SpawnWarp'::NodeType
+FROM SpawnWarp
+UNION ALL
+SELECT i, 'Town'::NodeType
+FROM Town;
+CREATE VIEW AllNodeSources AS
+SELECT i, src, 'AirAirline'::NodeType AS type
+FROM AirAirlineSource
+UNION ALL
+SELECT i, src, 'AirAirport'::NodeType
+FROM AirAirportSource
+UNION ALL
+SELECT i, src, 'AirGate'::NodeType
+FROM AirGateSource
+UNION ALL
+SELECT i, src, 'AirFlight'::NodeType
+FROM AirFlightSource
+UNION ALL
+SELECT i, src, 'BusCompany'::NodeType
+FROM BusCompanySource
+UNION ALL
+SELECT i, src, 'BusLine'::NodeType
+FROM BusLineSource
+UNION ALL
+SELECT i, src, 'BusStop'::NodeType
+FROM BusStopSource
+UNION ALL
+SELECT i, src, 'BusBerth'::NodeType
+FROM BusBerthSource
+UNION ALL
+SELECT i, src, 'BusConnection'::NodeType
+FROM BusConnectionSource
+UNION ALL
+SELECT i, src, 'SeaCompany'::NodeType
+FROM SeaCompanySource
+UNION ALL
+SELECT i, src, 'SeaLine'::NodeType
+FROM SeaLineSource
+UNION ALL
+SELECT i, src, 'SeaStop'::NodeType
+FROM SeaStopSource
+UNION ALL
+SELECT i, src, 'SeaDock'::NodeType
+FROM SeaDockSource
+UNION ALL
+SELECT i, src, 'SeaConnection'::NodeType
+FROM SeaConnectionSource
+UNION ALL
+SELECT i, src, 'RailCompany'::NodeType
+FROM RailCompanySource
+UNION ALL
+SELECT i, src, 'RailLine'::NodeType
+FROM RailLineSource
+UNION ALL
+SELECT i, src, 'RailStation'::NodeType
+FROM RailStationSource
+UNION ALL
+SELECT i, src, 'RailPlatform'::NodeType
+FROM RailPlatformSource
+UNION ALL
+SELECT i, src, 'RailConnection'::NodeType
+FROM RailConnectionSource
+UNION ALL
+SELECT i, src, 'SpawnWarp'::NodeType
+FROM SpawnWarpSource
+UNION ALL
+SELECT i, src, 'Town'::NodeType
+FROM TownSource;
 
 CREATE TABLE NodeLocation
 (
@@ -39,7 +173,7 @@ CREATE TABLE NodeLocation
 );
 CREATE TABLE NodeLocationSource
 (
-    i     UUID NOT NULL,
+    i     UUID     NOT NULL,
     src   UTINYINT NOT NULL,
     PRIMARY KEY (i, src),
     FOREIGN KEY (i, src) REFERENCES NodeSource (i, src),
@@ -81,17 +215,19 @@ CREATE TABLE AirAirlineSource
     name TEXT     NOT NULL,
     link TEXT,
 );
+CREATE MACRO air_airline_display(ii UUID) AS TABLE
+SELECT 'AirAirline ' || air_airline_display(ii);
 CREATE MACRO air_airline_airports(ii UUID) AS TABLE
-SELECT DISTINCT airport
+SELECT DISTINCT airport AS i
 FROM AirGate
 WHERE airline = ii
 UNION
-SELECT DISTINCT airport
+SELECT DISTINCT airport AS i
 FROM AirFlight
          LEFT JOIN AirGate on AirGate.i = "from"
 WHERE AirFlight.airline = ii
 UNION
-SELECT DISTINCT airport
+SELECT DISTINCT airport AS i
 FROM AirFlight
          LEFT JOIN AirGate on AirGate.i = "to"
 WHERE AirFlight.airline = ii;
@@ -286,26 +422,26 @@ FROM (SELECT "from", "to" FROM BusConnection WHERE line = ii) A
 
 CREATE TABLE BusStop
 (
-    i          UUID NOT NULL PRIMARY KEY REFERENCES NodeLocation (i),
+    i          UUID          NOT NULL PRIMARY KEY REFERENCES NodeLocation (i),
 
-    company    UUID NOT NULL,
+    company    UUID          NOT NULL,
     FOREIGN KEY (company) REFERENCES BusCompany (i),
 
-    codes      TEXT[] NOT NULL,
+    codes      TEXT[]        NOT NULL,
     tech_modes BusTechMode[] NOT NULL,
     name       TEXT,
 );
 CREATE TABLE BusStopSource
 (
-    i          UUID     NOT NULL,
-    src        UTINYINT NOT NULL,
+    i          UUID          NOT NULL,
+    src        UTINYINT      NOT NULL,
     PRIMARY KEY (i, src),
     FOREIGN KEY (i, src) REFERENCES NodeLocationSource (i, src),
 
-    company    UUID     NOT NULL,
+    company    UUID          NOT NULL,
     FOREIGN KEY (company, src) REFERENCES BusCompanySource (i, src),
 
-    codes      TEXT[] NOT NULL,
+    codes      TEXT[]        NOT NULL,
     tech_modes BusTechMode[] NOT NULL,
     name       TEXT,
 );
@@ -472,26 +608,26 @@ FROM (SELECT "from", "to" FROM SeaConnection WHERE line = ii) A
 
 CREATE TABLE SeaStop
 (
-    i          UUID NOT NULL PRIMARY KEY REFERENCES NodeLocation (i),
+    i          UUID          NOT NULL PRIMARY KEY REFERENCES NodeLocation (i),
 
-    company    UUID NOT NULL,
+    company    UUID          NOT NULL,
     FOREIGN KEY (company) REFERENCES SeaCompany (i),
 
-    codes      TEXT[] NOT NULL,
+    codes      TEXT[]        NOT NULL,
     tech_modes SeaTechMode[] NOT NULL,
     name       TEXT,
 );
 CREATE TABLE SeaStopSource
 (
-    i          UUID     NOT NULL,
-    src        UTINYINT NOT NULL,
+    i          UUID          NOT NULL,
+    src        UTINYINT      NOT NULL,
     PRIMARY KEY (i, src),
     FOREIGN KEY (i, src) REFERENCES NodeLocationSource (i, src),
 
-    company    UUID     NOT NULL,
+    company    UUID          NOT NULL,
     FOREIGN KEY (company, src) REFERENCES SeaCompanySource (i, src),
 
-    codes      TEXT[] NOT NULL,
+    codes      TEXT[]        NOT NULL,
     tech_modes SeaTechMode[] NOT NULL,
     name       TEXT,
 );
@@ -658,26 +794,26 @@ FROM (SELECT "from", "to" FROM RailConnection WHERE line = ii) A
 
 CREATE TABLE RailStation
 (
-    i          UUID NOT NULL PRIMARY KEY REFERENCES NodeLocation (i),
+    i          UUID           NOT NULL PRIMARY KEY REFERENCES NodeLocation (i),
 
-    company    UUID NOT NULL,
+    company    UUID           NOT NULL,
     FOREIGN KEY (company) REFERENCES RailCompany (i),
 
-    codes      TEXT[] NOT NULL,
+    codes      TEXT[]         NOT NULL,
     tech_modes RailTechMode[] NOT NULL,
     name       TEXT,
 );
 CREATE TABLE RailStationSource
 (
-    i          UUID     NOT NULL,
-    src        UTINYINT NOT NULL,
+    i          UUID           NOT NULL,
+    src        UTINYINT       NOT NULL,
     PRIMARY KEY (i, src),
     FOREIGN KEY (i, src) REFERENCES NodeLocationSource (i, src),
 
-    company    UUID     NOT NULL,
+    company    UUID           NOT NULL,
     FOREIGN KEY (company, src) REFERENCES RailCompanySource (i, src),
 
-    codes      TEXT[] NOT NULL,
+    codes      TEXT[]         NOT NULL,
     tech_modes RailTechMode[] NOT NULL,
     name       TEXT,
 );
@@ -870,5 +1006,12 @@ UNION
 SELECT node2 AS i
 FROM SharedFacility
 WHERE node1 = ii;
+
+CREATE TEMP TABLE Merging
+(
+    i    UUID NOT NULL PRIMARY KEY REFERENCES NodeSource (i),
+    "to" UUID NOT NULL REFERENCES NodeSource (i)
+);
+CREATE INDEX Merging_to_idx ON Merging ("to");
 
 COMMIT;

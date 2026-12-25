@@ -1,3 +1,4 @@
+from gatelogue_ingest.db import World
 import re
 
 from gatelogue_ingest.config import Config
@@ -46,5 +47,5 @@ class BluRailWarp(RailSource):
                 "Washingcube Airfield": "WCA",
                 "Newfounded": "NFD15",
             }.get(name, match.group(2))
-            self.station(codes={code}, company=company, name=name, world="New", coordinates=warp.coordinates)
+            self.station(codes=[code], company=company, name=name, world=World.NEW, coordinates=warp.coordinates)
             names.append(name)

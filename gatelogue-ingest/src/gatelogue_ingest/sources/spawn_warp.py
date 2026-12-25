@@ -1,4 +1,4 @@
-from typing import Literal, Unpack
+from typing import Unpack
 from uuid import UUID
 
 from gatelogue_ingest.config import Config

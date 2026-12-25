@@ -33,6 +33,33 @@ class Technology(StrEnum):
     VEHICLES = "Vehicles"
     TRAINCARTS_WARP = "TrainCarts-Warp"
 
+class NodeType(StrEnum):
+    AIR_AIRLINE = "AirAirline"
+    AIR_AIRPORT = "AirAirport"
+    AIR_GATE = "AirGate"
+    AIR_FLIGHT = "AirFlight"
+
+    BUS_COMPANY = "BusCompany"
+    BUS_LINE = "BusLine"
+    BUS_STOP = "BusStop"
+    BUS_BERTH = "BusBerth"
+    BUS_CONNECTION = "BusConnection"
+
+    SEA_COMPANY = "SeaCompany"
+    SEA_LINE = "SeaLine"
+    SEA_STOP = "SeaStop"
+    SEA_DOCK = "SeaDock"
+    SEA_CONNECTION = "SeaConnection"
+
+    RAIL_COMPANY = "RailCompany"
+    RAIL_LINE = "RailLine"
+    RAIL_STATION = "RailStation"
+    RAIL_PLATFORM = "RailPlatform"
+    RAIL_CONNECTION = "RailConnection"
+
+    SPAWN_WARP = "SpawnWarp"
+    TOWN = "Town"
+
 
 class Node(TypedDict):
     i: UUID
@@ -468,7 +495,7 @@ class SharedFacilityParams(TypedDict):
 
 
 class DB:
-    def create(self, database: Path | str = ":memory:"):
+    def __init__(self, database: Path | str = ":memory:"):
         self.con = duckdb.connect(database)
         self.con.execute((Path(__file__).parent / "create.sql").read_text())
 
@@ -482,3 +509,6 @@ class DB:
         if (result := self.execute(query, parameters).fetchone()) is None:
             raise RuntimeError(f"No results for {query}")
         return cast(T, result)
+
+    def execute_fetchall[T: tuple](self, query: duckdb.Statement | str, parameters: object = None, _ty: type[T] = tuple[Any, ...]) -> list[T]:
+        return cast(list[T], self.execute(query, parameters).fetchall())
