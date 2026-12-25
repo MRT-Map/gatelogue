@@ -6,10 +6,10 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal, cast
 
-import gatelogue_types as gt
 import msgspec
 import rich
 
+from gatelogue_ingest import db
 from gatelogue_ingest.logging import ERROR, INFO1, INFO2, RESULT, report, track
 from gatelogue_ingest.sources.dynmap_markers import DynmapMarkers
 from gatelogue_ingest.sources.warp_api import WarpAPI
@@ -46,7 +46,7 @@ class GatelogueData:
     def _build_sources(self, sources: Iterable[type[Source]], database=":memory:"):
         for i, source in enumerate(sources):
             source.priority = i
-        self.gd = gt.GD.create([a.__name__ for a in sources], database)
+        self.gd = db.create(database)
 
         self._prepare_aircraft()
 
