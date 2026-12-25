@@ -47,7 +47,13 @@ class BluRail(RailSource):
                 else "#0c4a9e"
             )
 
-            line = self.line(code=line_code, name=line_name, company=company, tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour=line_colour)
+            line = self.line(
+                code=line_code,
+                name=line_name,
+                company=company,
+                tech_mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
+                colour=line_colour,
+            )
 
             builder = self.builder(line)
             for result in re.finditer(re.compile(r"\|-\n\|(?!<s>)(?P<code>.*?)\n\|(?P<name>.*?)\n"), wiki):

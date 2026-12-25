@@ -32,7 +32,13 @@ class RegexWikiAirline(AirSource):
             matches: dict[str, str] = match.groupdict()
             flight_code = matches["code"]
             aircraft_name = matches.get("ac") or self.aircraft(matches)
-            tech_mode = self.tech_mode(matches) or (self.gd.execute_fetchone("SELECT tech_mode FROM Aircraft WHERE name = ?1", (aircraft_name,), _ty=tuple[AirTechMode])[0] if aircraft_name is not None else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE))
+            tech_mode = self.tech_mode(matches) or (
+                self.gd.execute_fetchone(
+                    "SELECT tech_mode FROM Aircraft WHERE name = ?1", (aircraft_name,), _ty=tuple[AirTechMode]
+                )[0]
+                if aircraft_name is not None
+                else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+            )
 
             airport1_code = matches.get("a1") or matches.get("a12")
             airport1_name = matches.get("n1")

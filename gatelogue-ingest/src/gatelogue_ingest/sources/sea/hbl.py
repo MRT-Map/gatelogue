@@ -26,7 +26,13 @@ class HBL(SeaSource):
 
                 # pyrefly: ignore [missing-attribute]
                 line_colour: str = re.match(r"background-color:\s*([^;]*)", p.span.attrs["style"]).group(1)
-                line = self.line(code=line_code, company=company, name=line_name, colour=line_colour, tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY),)
+                line = self.line(
+                    code=line_code,
+                    company=company,
+                    name=line_name,
+                    colour=line_colour,
+                    tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY),
+                )
 
                 docks = []
                 for li in ul.find_all("li"):

@@ -1,12 +1,11 @@
+from enum import StrEnum
 from pathlib import Path
-from typing import cast, Any, NotRequired
+from typing import Any, Literal, NotRequired, TypedDict, cast
+from uuid import UUID
 
 import duckdb
 from duckdb import DuckDBPyConnection
 
-from enum import StrEnum
-from typing import Literal, TypedDict
-from uuid import UUID
 
 class Metadata(TypedDict):
     _id: Literal["1"]
@@ -32,6 +31,7 @@ class Technology(StrEnum):
     TRAINCARTS = "TrainCarts"
     VEHICLES = "Vehicles"
     TRAINCARTS_WARP = "TrainCarts-Warp"
+
 
 class NodeType(StrEnum):
     AIR_AIRLINE = "AirAirline"
@@ -493,7 +493,6 @@ class SharedFacilityParams(TypedDict):
     transfer_time: int
 
 
-
 class DB:
     def __init__(self, database: Path | str = ":memory:"):
         self.con = duckdb.connect(database)
@@ -505,10 +504,14 @@ class DB:
     def executemany(self, query: duckdb.Statement | str, parameters: object = None) -> DuckDBPyConnection:
         return self.con.executemany(query, parameters)
 
-    def execute_fetchone[T: tuple](self, query: duckdb.Statement | str, parameters: object = None, _ty: type[T] = tuple[Any, ...]) -> T:
+    def execute_fetchone[T: tuple](
+        self, query: duckdb.Statement | str, parameters: object = None, _ty: type[T] = tuple[Any, ...]
+    ) -> T:
         if (result := self.execute(query, parameters).fetchone()) is None:
             raise RuntimeError(f"No results for {query}")
-        return cast(T, result)
+        return cast("T", result)
 
-    def execute_fetchall[T: tuple](self, query: duckdb.Statement | str, parameters: object = None, _ty: type[T] = tuple[Any, ...]) -> list[T]:
-        return cast(list[T], self.execute(query, parameters).fetchall())
+    def execute_fetchall[T: tuple](
+        self, query: duckdb.Statement | str, parameters: object = None, _ty: type[T] = tuple[Any, ...]
+    ) -> list[T]:
+        return cast("list[T]", self.execute(query, parameters).fetchall())

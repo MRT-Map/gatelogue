@@ -24,7 +24,12 @@ class AquaLinQ(SeaSource):
                 continue
             line_code = match.group(1)
             line_name = match.group(2)
-            line = self.line(code=line_code, company=company, name=line_name, tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY),)
+            line = self.line(
+                code=line_code,
+                company=company,
+                name=line_name,
+                tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY),
+            )
 
             # pyrefly: ignore [missing-attribute]
             p: bs4.Tag = h3.next_sibling.next_sibling.next_sibling.next_sibling.next_sibling

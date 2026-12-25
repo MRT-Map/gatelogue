@@ -25,7 +25,13 @@ class IntraSail(SeaSource):
             line_name = line_name.strip()
 
             line_colour = "#C74EBD" if line_code.endswith("X") else "#3AB3DA" if line_code[-1].isdigit() else "#B02E26"
-            line = self.line(code=line_code, name=line_name, company=company, tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY), colour=line_colour)
+            line = self.line(
+                code=line_code,
+                name=line_name,
+                company=company,
+                tech_mode=SeaTechMode(tech=Technology.WARP, mode=SeaMode.FERRY),
+                colour=line_colour,
+            )
             cursor: bs4.Tag = (
                 cursor.next_sibling.next_sibling.next_sibling.next_sibling  # pyrefly: ignore [missing-attribute]
             )

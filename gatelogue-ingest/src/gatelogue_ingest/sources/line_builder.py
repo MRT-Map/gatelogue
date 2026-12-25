@@ -11,18 +11,22 @@ class OneWay(enum.StrEnum):
     FORWARDS = enum.auto()
     BACKWARDS = enum.auto()
 
+
 class DirectionLabelSentinel(enum.StrEnum):
     TO_FIRST_STATION = "TO_FIRST_STATION"
     TO_LAST_STATION = "TO_LAST_STATION"
     TO_NEXT_STATION = "TO_NEXT_STATION"
     DEFAULT_DIRECTION = "DEFAULT_DIRECTION"
-type DirectionLabel = (
-    str | DirectionLabelSentinel | None
-)
+
+
+type DirectionLabel = str | DirectionLabelSentinel | None
+
 
 class PlatformCodeSentinel(enum.StrEnum):
     DEFAULT_CODE = "DEFAULT_CODE"
     LINE_CODE = "LINE_CODE"
+
+
 type PlatformCode = str | PlatformCodeSentinel | None
 
 
@@ -109,8 +113,12 @@ class LineBuilder[SRC: (BusSource, RailSource, SeaSource)]:
 
         # pyrefly: ignore [redefinition]
         station: UUID = self._station_name_to_uuid(station) if isinstance(station, str) else station
-        forward_direction = self._resolve_direction(forward_direction, DirectionLabelSentinel.TO_NEXT_STATION, next_station=station)  # pyrefly: ignore[bad-argument-type]
-        backward_direction = self._resolve_direction(backward_direction, DirectionLabelSentinel.TO_FIRST_STATION, next_station=station)  # pyrefly: ignore[bad-argument-type]
+        forward_direction = self._resolve_direction(
+            forward_direction, DirectionLabelSentinel.TO_NEXT_STATION, next_station=station
+        )  # pyrefly: ignore[bad-argument-type]
+        backward_direction = self._resolve_direction(
+            backward_direction, DirectionLabelSentinel.TO_FIRST_STATION, next_station=station
+        )  # pyrefly: ignore[bad-argument-type]
         forward_code = self._resolve_platform_code(forward_code, OneWay.FORWARDS)
         backward_code = self._resolve_platform_code(backward_code, OneWay.BACKWARDS)
 
@@ -119,9 +127,8 @@ class LineBuilder[SRC: (BusSource, RailSource, SeaSource)]:
                 code=forward_code,
                 station=station,
             )
-            if (
-                self.prev_platform_forwards is not None
-                and self._station_has_platform(station, self.prev_platform_forwards)
+            if self.prev_platform_forwards is not None and self._station_has_platform(
+                station, self.prev_platform_forwards
             ):
                 self._connection(
                     line=self.line,
@@ -135,9 +142,8 @@ class LineBuilder[SRC: (BusSource, RailSource, SeaSource)]:
                 code=backward_code,
                 station=station,
             )
-            if (
-                self.prev_platform_backwards is not None
-                and self._station_has_platform(station, self.prev_platform_backwards)
+            if self.prev_platform_backwards is not None and self._station_has_platform(
+                station, self.prev_platform_backwards
             ):
                 self._connection(
                     line=self.line,
@@ -210,7 +216,9 @@ class LineBuilder[SRC: (BusSource, RailSource, SeaSource)]:
         self.connect_to(
             self.station_list[0],
             # pyrefly: ignore [no-matching-overload]
-            one_way=one_way.get(self._station_name(self.station_list[0]), one_way.get("*", None)) if one_way is not None else None,
+            one_way=one_way.get(self._station_name(self.station_list[0]), one_way.get("*", None))
+            if one_way is not None
+            else None,
             forward_direction=forward_direction,
             backward_direction=backward_direction,
         )
@@ -274,7 +282,9 @@ class BusLineBuilder(LineBuilder[BusSource]):
         return self.src.connection(**kwargs)
 
     def _station_name_to_uuid(self, name: str) -> UUID:
-        return self.src.gd.execute_fetchone("SELECT i FROM BusStopSource WHERE i IN $stns AND name = $name", dict(stns=self.station_list, name=name))[0]
+        return self.src.gd.execute_fetchone(
+            "SELECT i FROM BusStopSource WHERE i IN $stns AND name = $name", dict(stns=self.station_list, name=name)
+        )[0]
 
     def _station_name(self, station: UUID) -> str:
         return self.src.gd.execute_fetchone("SELECT name FROM BusStopSource WHERE i = ?1", (station,))[0]
@@ -284,7 +294,14 @@ class BusLineBuilder(LineBuilder[BusSource]):
 
     def _station_has_platform(self, station: UUID, platform: UUID) -> bool:
         # SELECT 1 FROM Table WHERE i = $platform AND station = $station -> rowcount == 1
-        return self.src.gd.execute("SELECT 1 FROM BusBerthSource WHERE i = $platform AND stop = $station", dict(platform=platform, station=station)).rowcount == 1
+        return (
+            self.src.gd.execute(
+                "SELECT 1 FROM BusBerthSource WHERE i = $platform AND stop = $station",
+                dict(platform=platform, station=station),
+            ).rowcount
+            == 1
+        )
+
 
 class SeaLineBuilder(LineBuilder[SeaSource]):
     default_forward_code = PlatformCodeSentinel.LINE_CODE
@@ -306,7 +323,9 @@ class SeaLineBuilder(LineBuilder[SeaSource]):
         return self.src.connection(**kwargs)
 
     def _station_name_to_uuid(self, name: str) -> UUID:
-        return self.src.gd.execute_fetchone("SELECT i FROM SeaStopSource WHERE i IN $stns AND name = $name", dict(stns=self.station_list, name=name))[0]
+        return self.src.gd.execute_fetchone(
+            "SELECT i FROM SeaStopSource WHERE i IN $stns AND name = $name", dict(stns=self.station_list, name=name)
+        )[0]
 
     def _station_name(self, station: UUID) -> str:
         return self.src.gd.execute_fetchone("SELECT name FROM SeaStopSource WHERE i = ?1", (station,))[0]
@@ -316,7 +335,13 @@ class SeaLineBuilder(LineBuilder[SeaSource]):
 
     def _station_has_platform(self, station: UUID, platform: UUID) -> bool:
         # SELECT 1 FROM Table WHERE i = $platform AND station = $station -> rowcount == 1
-        return self.src.gd.execute("SELECT 1 FROM SeaDockSource WHERE i = $platform AND stop = $station", dict(platform=platform, station=station)).rowcount == 1
+        return (
+            self.src.gd.execute(
+                "SELECT 1 FROM SeaDockSource WHERE i = $platform AND stop = $station",
+                dict(platform=platform, station=station),
+            ).rowcount
+            == 1
+        )
 
 
 class RailLineBuilder(LineBuilder[RailSource]):
@@ -333,7 +358,9 @@ class RailLineBuilder(LineBuilder[RailSource]):
         return self.src.connection(**kwargs)
 
     def _station_name_to_uuid(self, name: str) -> UUID:
-        return self.src.gd.execute_fetchone("SELECT i FROM RailStationSource WHERE i IN $stns AND name = $name", dict(stns=self.station_list, name=name))[0]
+        return self.src.gd.execute_fetchone(
+            "SELECT i FROM RailStationSource WHERE i IN $stns AND name = $name", dict(stns=self.station_list, name=name)
+        )[0]
 
     def _station_name(self, station: UUID) -> str:
         return self.src.gd.execute_fetchone("SELECT name FROM RailStationSource WHERE i = ?1", (station,))[0]
@@ -343,4 +370,10 @@ class RailLineBuilder(LineBuilder[RailSource]):
 
     def _station_has_platform(self, station: UUID, platform: UUID) -> bool:
         # SELECT 1 FROM Table WHERE i = $platform AND station = $station -> rowcount == 1
-        return self.src.gd.execute("SELECT 1 FROM RailPlatformSource WHERE i = $platform AND station = $station", dict(platform=platform, station=station)).rowcount == 1
+        return (
+            self.src.gd.execute(
+                "SELECT 1 FROM RailPlatformSource WHERE i = $platform AND station = $station",
+                dict(platform=platform, station=station),
+            ).rowcount
+            == 1
+        )

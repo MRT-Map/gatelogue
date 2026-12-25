@@ -77,7 +77,11 @@ class KEK(RegexWikiAirport):
 
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE) if int(matches["code"]) > 100 else AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+            if int(matches["code"]) > 100
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.SEAPLANE)
+        )
 
 
 @AIRPORT_SOURCES.append
@@ -121,7 +125,11 @@ class CHB(RegexWikiAirport):
 
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+            if matches["code"].startswith("H")
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        )
 
 
 @AIRPORT_SOURCES.append
@@ -244,7 +252,11 @@ class DFM(RegexWikiAirport):
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         code = int(matches["code"])
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if code in (72, 73, 35, 36, 37, 62, 63, 64) else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+            if code in (72, 73, 35, 36, 37, 62, 63, 64)
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        )
 
 
 @AIRPORT_SOURCES.append
@@ -301,7 +313,11 @@ class GSM(RegexWikiAirport):
 
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+            if matches["code"].startswith("H")
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        )
 
 
 @AIRPORT_SOURCES.append
@@ -337,7 +353,11 @@ class CIA(RegexWikiAirport):
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         code = matches["code"]
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if code.startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+            if code.startswith("H")
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        )
 
     @staticmethod
     def width(matches: dict[str, str]) -> int | None:
@@ -360,7 +380,11 @@ class ERZ(RegexWikiAirport):
 
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if matches["code"].startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+            if matches["code"].startswith("H")
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        )
 
 
 @AIRPORT_SOURCES.append
@@ -400,7 +424,11 @@ class ATC(RegexWikiAirport):
     @staticmethod
     def tech_mode(matches: dict[str, str]) -> AirTechMode | None:
         code = matches["code"]
-        return AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if code.startswith("H") else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        return (
+            AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+            if code.startswith("H")
+            else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE)
+        )
 
 
 @AIRPORT_SOURCES.append
@@ -467,7 +495,9 @@ class LAR(AirSource):
                 airport=airport,
                 airline=self.airline(name=airline) if pd.notna(airline) and airline != "?" else None,
                 width=41 if size == "M" else 15 if size in ("S", "H") else None,
-                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER) if size == "H" else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
+                tech_mode=AirTechMode(tech=Technology.WARP, mode=AirMode.HELICOPTER)
+                if size == "H"
+                else AirTechMode(tech=Technology.WARP, mode=AirMode.PLANE),
             )
 
 

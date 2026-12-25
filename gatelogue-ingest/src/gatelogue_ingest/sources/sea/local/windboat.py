@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from uuid import UUID
 from pathlib import Path
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from gatelogue_ingest.sources.yaml2source import SeaYaml2Source, YamlLine, YamlRoute
 
@@ -27,8 +27,15 @@ class Windboat(SeaYaml2Source):
         builder.connect(**cp)
         for i in range(len(builder.station_list)):
             station = builder.station_list[i]
-            station_name, company, = self.gd.execute_fetchone("SELECT name, company FROM SeaStopSource WHERE i = ?1", (station,), _ty=tuple[str | None, UUID])
-            dock, = self.gd.execute_fetchone("SELECT i FROM SeaDockSource WHERE stop = ?1", (station,), _ty=tuple[UUID])
+            (
+                station_name,
+                company,
+            ) = self.gd.execute_fetchone(
+                "SELECT name, company FROM SeaStopSource WHERE i = ?1", (station,), _ty=tuple[str | None, UUID]
+            )
+            (dock,) = self.gd.execute_fetchone(
+                "SELECT i FROM SeaDockSource WHERE stop = ?1", (station,), _ty=tuple[UUID]
+            )
             stations_left = []
             if line_yaml.code == "KN" and station_name in ("Anseijima", "Triangle Archipelago"):
                 stations_left.append(self.stop(codes=["Minami-kengiguntō"], company=company))

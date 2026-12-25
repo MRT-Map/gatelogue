@@ -51,7 +51,13 @@ class WikiMRT(RailSource):
         company = self.company(name="MRT")
 
         for line_code, line_name, line_colour, text in self.lines:
-            line = self.line(code=line_code, company=company, name=line_name, colour=line_colour, tech_mode=RailTechMode(tech=Technology.MINECART, mode=RailMode.TRAIN))
+            line = self.line(
+                code=line_code,
+                company=company,
+                name=line_name,
+                colour=line_colour,
+                tech_mode=RailTechMode(tech=Technology.MINECART, mode=RailMode.TRAIN),
+            )
             builder = self.builder(line)
             for match in re.finditer(
                 re.compile(r"{{station\|open\|[^|]*?\|(?:c=white\|)?(?P<code>[^|]*?)\|(?P<transfers>.*?)}}\s*\n"), text

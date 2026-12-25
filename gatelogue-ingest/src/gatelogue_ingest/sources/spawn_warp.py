@@ -147,14 +147,12 @@ class SpawnWarps(Source):
                         coordinates=warp.coordinates,
                     )
 
-        self._spawn_warp(
-            name="Old World", warp_type=SpawnWarpType.PORTAL, world=World.OLD, coordinates=(0, 0)
-        )
-        self._spawn_warp(
-            name="Space World", warp_type=SpawnWarpType.PORTAL, world=World.SPACE, coordinates=(0, 0)
-        )
+        self._spawn_warp(name="Old World", warp_type=SpawnWarpType.PORTAL, world=World.OLD, coordinates=(0, 0))
+        self._spawn_warp(name="Space World", warp_type=SpawnWarpType.PORTAL, world=World.SPACE, coordinates=(0, 0))
 
     def _spawn_warp(self, **kwargs: Unpack[SpawnWarpParams]) -> UUID:
-        self.gd.execute('INSERT INTO SpawnWarpSource (i, src, name, warp_type) VALUES ($i, $src, $name, $warp_type)', dict(i=(i := self.located_node(**kwargs)), src=self.priority, **kwargs))
+        self.gd.execute(
+            "INSERT INTO SpawnWarpSource (i, src, name, warp_type) VALUES ($i, $src, $name, $warp_type)",
+            dict(i=(i := self.located_node(**kwargs)), src=self.priority, **kwargs),
+        )
         return i
-

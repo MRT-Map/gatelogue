@@ -39,7 +39,13 @@ class IntraRail(RailSource):
                 else "#888"
             )
 
-            line = self.line(company=company, code=line_code, name=line_name, mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN), colour=line_colour)
+            line = self.line(
+                company=company,
+                code=line_code,
+                name=line_name,
+                mode=RailTechMode(tech=Technology.WARP, mode=RailMode.TRAIN),
+                colour=line_colour,
+            )
 
             builder = self.builder(line)
             for big in h4.find_next("p").find_all("big", recursive=False):  # pyrefly: ignore [missing-attribute]
