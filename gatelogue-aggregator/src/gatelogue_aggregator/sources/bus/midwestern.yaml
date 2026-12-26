@@ -9,6 +9,7 @@ lines:
   - name: B8 Spring Valley-Karna
     code: B8 # optional route code
     stations:
+      - Central City-Beltway Bus Terminal
       - Spring Valley
       - Blackberry City
       - Bean City
@@ -78,3 +79,4 @@ coords:
   Walczaka: [-28191, -4749]
   A360/B8 Junction: [-26446, -3658]
   Azure: [-21553, -3665]
+  Central City-Beltway Bus Terminal: [-853, -430]
