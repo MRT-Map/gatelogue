@@ -98,9 +98,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce
 
 [[packages]]
 name = "pygments"
-version = "2.21.0"
-sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz", upload-time = 2026-08-17T08:02:48Z, size = 5005329, hashes = { sha256 = "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", upload-time = 2026-08-17T08:02:44Z, size = 1250147, hashes = { sha256 = "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9" } }]
+version = "2.21.1"
+sdist = { url = "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz", upload-time = 2026-12-22T15:22:01Z, size = 5025033, hashes = { sha256 = "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl", upload-time = 2026-12-22T15:21:59Z, size = 1256096, hashes = { sha256 = "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6" } }]
 
 [[packages]]
 name = "pytest"
@@ -146,9 +146,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/6d/02/123fb71a562339d
 
 [[packages]]
 name = "regex"
-version = "2026.12.10"
-sdist = { url = "https://files.pythonhosted.org/packages/d0/26/2cd27250d7c1734919a02a3a4db7212e4ea3615ccf24109d9f5bc4258692/regex-2026.12.10.tar.gz", upload-time = 2026-12-10T19:45:10Z, size = 428808, hashes = { sha256 = "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/3c/65/b73be335bde18643a5f07f5e959c8f5573dfda48f8b247c676b4afc7edd5/regex-2026.12.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-10T19:43:39Z, size = 824555, hashes = { sha256 = "a8abbac4b1665dbdf20b8bce25e70aa75f4b2b9d6bb74b38e5a87811b12bb74a" } }]
+version = "2026.12.23"
+sdist = { url = "https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz", upload-time = 2026-12-23T18:37:37Z, size = 430387, hashes = { sha256 = "eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/4d/6f/13ddebc3f128ed358eaf625881c81d61edeccdcb71320bf7560a2135603b/regex-2026.12.23-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-23T18:36:20Z, size = 835240, hashes = { sha256 = "f51daca723e98814b75cfa9ccc63f02d54ff42cf05b0998d3e18db8a89410332" } }]
 
 [[packages]]
 name = "rich"
@@ -158,9 +158,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba
 
 [[packages]]
 name = "soupsieve"
-version = "4.1.5"
-sdist = { url = "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz", upload-time = 2026-12-12T18:35:43Z, size = 193121, hashes = { sha256 = "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl", upload-time = 2026-12-12T18:35:42Z, size = 62697, hashes = { sha256 = "dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e" } }]
+version = "4.1.6"
+sdist = { url = "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz", upload-time = 2026-12-19T16:47:36Z, size = 206795, hashes = { sha256 = "7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/68/61/738a07f9d9db838bb0b81d3c99f3e0c812cbff141863174fcd6d5dea5517/soupsieve-4.1.6-py3-none-any.whl", upload-time = 2026-12-19T16:47:35Z, size = 66010, hashes = { sha256 = "85558f511c7d71e6695637939f3ff5997d54100abeca44df0d02903fe9368808" } }]
 
 [[packages]]
 name = "typing-extensions"
