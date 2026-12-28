@@ -7,7 +7,7 @@ CREATE TABLE Metadata
     has_sources INTEGER NOT NULL CHECK ( has_sources IN (false, true) ),
     CHECK ( ROWID = 1 )
 ) STRICT;
-INSERT INTO Metadata VALUES(13,'2026-12-28T03:55:02.426701+00:00',1);
+INSERT INTO Metadata VALUES(13,'2026-12-28T04:36:19.786751+00:00',1);
 CREATE TABLE Source
 (
     priority INTEGER PRIMARY KEY,
@@ -130895,8 +130895,8 @@ INSERT INTO AirAirportNames VALUES(238,'True City Metropolitan');
 INSERT INTO AirAirportNames VALUES(239,'Miningstone Regional Airport');
 INSERT INTO AirAirportNames VALUES(240,'Stanley Island Regional Airport');
 INSERT INTO AirAirportNames VALUES(241,'Riverside Airport');
-INSERT INTO AirAirportNames VALUES(21269,'Essex Municipal Helport');
 INSERT INTO AirAirportNames VALUES(21269,'Essex Heliport');
+INSERT INTO AirAirportNames VALUES(21269,'Essex Municipal Helport');
 INSERT INTO AirAirportNames VALUES(21271,'Las Playas Seaplane Port');
 INSERT INTO AirAirportNames VALUES(21275,'Titsensaki Seaplane Terminal');
 INSERT INTO AirAirportNames VALUES(21285,'Shenghua Seaplane Terminal');
@@ -132518,8 +132518,8 @@ INSERT INTO AirAirportNamesSource VALUES(141,'Larkspur Lilyflower International 
 INSERT INTO AirAirportNamesSource VALUES(4,'Larkspur Frankford Airfield',55);
 INSERT INTO AirAirportNamesSource VALUES(41,'Ha Shan - Kwai Tin Airport',56);
 INSERT INTO AirAirportNamesSource VALUES(40,'Southwold International Airport',57);
-INSERT INTO AirAirportNamesSource VALUES(21269,'Essex Municipal Helport',58);
 INSERT INTO AirAirportNamesSource VALUES(21269,'Essex Heliport',58);
+INSERT INTO AirAirportNamesSource VALUES(21269,'Essex Municipal Helport',58);
 INSERT INTO AirAirportNamesSource VALUES(21271,'Las Playas Seaplane Port',59);
 INSERT INTO AirAirportNamesSource VALUES(21275,'Titsensaki Seaplane Terminal',59);
 INSERT INTO AirAirportNamesSource VALUES(21501,'Metamesa',59);
@@ -202782,10 +202782,10 @@ INSERT INTO RailStationCodes VALUES(59370,'POSTIENVISTA');
 INSERT INTO RailStationCodes VALUES(59371,'FLYING-TREE-SQUARE');
 INSERT INTO RailStationCodes VALUES(59385,'PEACOPOLIS-MAYOR-S-RESIDENCE');
 INSERT INTO RailStationCodes VALUES(59386,'TWINGATE-CASTLE');
-INSERT INTO RailStationCodes VALUES(59428,'K307');
 INSERT INTO RailStationCodes VALUES(59428,'K205');
-INSERT INTO RailStationCodes VALUES(59429,'K308');
+INSERT INTO RailStationCodes VALUES(59428,'K307');
 INSERT INTO RailStationCodes VALUES(59429,'K204');
+INSERT INTO RailStationCodes VALUES(59429,'K308');
 INSERT INTO RailStationCodes VALUES(59430,'K305');
 INSERT INTO RailStationCodes VALUES(59430,'K103');
 INSERT INTO RailStationCodes VALUES(59431,'C100');
@@ -205866,11 +205866,11 @@ INSERT INTO RailStationCodes VALUES(71776,'TVN');
 INSERT INTO RailStationCodes VALUES(71777,'PSO');
 INSERT INTO RailStationCodes VALUES(71841,'N102');
 INSERT INTO RailStationCodes VALUES(71842,'N103');
-INSERT INTO RailStationCodes VALUES(71843,'N203');
-INSERT INTO RailStationCodes VALUES(71843,'N300');
 INSERT INTO RailStationCodes VALUES(71843,'N104');
-INSERT INTO RailStationCodes VALUES(71844,'N105');
+INSERT INTO RailStationCodes VALUES(71843,'N300');
+INSERT INTO RailStationCodes VALUES(71843,'N203');
 INSERT INTO RailStationCodes VALUES(71844,'N202');
+INSERT INTO RailStationCodes VALUES(71844,'N105');
 INSERT INTO RailStationCodes VALUES(71860,'N200');
 INSERT INTO RailStationCodes VALUES(71861,'N201');
 INSERT INTO RailStationCodes VALUES(71864,'N204');
