@@ -110,9 +110,9 @@ wheels = [
 
 [[packages]]
 name = "wikitextparser"
-version = "4.0.3"
-sdist = { url = "https://files.pythonhosted.org/packages/1b/09/6d18c97cd3a021275be4c95e49b910a4d5053c585a8829aae9fa0ca49aa7/wikitextparser-4.0.3.tar.gz", upload-time = 2026-12-24T13:48:16Z, size = 52772, hashes = { sha256 = "bfa55aafb1f5561afe14e45b8c84901b204dbe00549da7070d98ce3d5209987a" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/1e/df/73527400d1fb53f4052e0bcb4d0e4475c98a881dad2671e78e0ac0585f58/wikitextparser-4.0.3-py3-none-any.whl", upload-time = 2026-12-24T13:48:15Z, size = 59362, hashes = { sha256 = "03ca58a9804df74e657a4839a6bf9e36cad198c9bd35200a4432f7d90927d98b" } }]
+version = "4.0.4"
+sdist = { url = "https://files.pythonhosted.org/packages/ed/36/6eb4b3cf8009a3e2d797c52689817636f972e93bc028ae822099129453bc/wikitextparser-4.0.4.tar.gz", upload-time = 2026-12-25T16:41:45Z, size = 53116, hashes = { sha256 = "413e0c4ca6c6a04841df69a23406858fd7042c5e79d4636168dc2de1bb4337d5" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/3d/0b/4a7dfac7a47deaf32402f5a34aa43d7517a87b5cb52fbe797b5f2c4d17dd/wikitextparser-4.0.4-py3-none-any.whl", upload-time = 2026-12-25T16:41:43Z, size = 59654, hashes = { sha256 = "59a62fd8a1db794931a1a782481191590a74486ae5756f4cf480c0932f7d6238" } }]
 
 [[packages]]
 name = "wreq"
